@@ -1,0 +1,393 @@
+{% comment %}
+  Reeva Our Story Hero
+  Luxury flat-lay hero banner for the "Our Story" page only.
+  Scoped to section.id so it never touches other templates/sections.
+{% endcomment %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+>
+
+<section class="reeva-story-hero section-{{ section.id }}">
+  <div class="reeva-story-hero__wrapper">
+
+    {% if section.settings.show_decorative_accents %}
+      <div class="reeva-story-hero__blob reeva-story-hero__blob--gold" aria-hidden="true"></div>
+      <div class="reeva-story-hero__blob reeva-story-hero__blob--peach" aria-hidden="true"></div>
+      <svg class="reeva-story-hero__flower" viewBox="0 0 120 120" aria-hidden="true">
+        <g fill="none" stroke="#c6a15b" stroke-width="1.2" opacity="0.5">
+          <path d="M60 10 C60 40, 60 40, 60 70" />
+          <ellipse cx="60" cy="30" rx="14" ry="20" transform="rotate(20 60 30)" />
+          <ellipse cx="60" cy="30" rx="14" ry="20" transform="rotate(-20 60 30)" />
+          <ellipse cx="60" cy="24" rx="14" ry="20" />
+          <circle cx="42" cy="78" r="5" />
+          <circle cx="30" cy="95" r="4" />
+        </g>
+      </svg>
+    {% endif %}
+
+    <div class="reeva-story-hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="reeva-story-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="reeva-story-hero__heading">{{ section.settings.heading }}</h1>
+      {% endif %}
+
+      <div class="reeva-story-hero__divider">
+        <span></span>
+        <small>✦</small>
+      </div>
+
+      {% if section.settings.subheading != blank %}
+        <p class="reeva-story-hero__subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="reeva-story-hero__description">{{ section.settings.description }}</div>
+      {% endif %}
+
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="reeva-story-hero__button">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="reeva-story-hero__media">
+      <div class="reeva-story-hero__box-prop" aria-hidden="true"></div>
+
+      {% if section.settings.flatlay_image != blank %}
+        {{
+          section.settings.flatlay_image
+          | image_url: width: 1600
+          | image_tag:
+            loading: 'eager',
+            class: 'reeva-story-hero__image',
+            widths: '600, 900, 1200, 1600',
+            sizes: '(max-width: 749px) 100vw, 55vw',
+            alt: section.settings.flatlay_image.alt | default: section.settings.heading
+        }}
+      {% else %}
+        <div class="reeva-story-hero__placeholder">
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'reeva-story-hero__placeholder-svg' }}
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .section-{{ section.id }}.reeva-story-hero {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__wrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: stretch;
+    min-height: clamp(480px, 62vh, 780px);
+    max-width: 1920px;
+    margin: 0 auto;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(224, 178, 124, 0.16), transparent 40%),
+      linear-gradient(115deg, #fdf7ee 0%, #faf1e2 45%, #f4ddc2 100%);
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__blob--gold {
+    width: 320px;
+    height: 320px;
+    right: 12%;
+    top: -80px;
+    background: rgba(198, 161, 91, 0.22);
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__blob--peach {
+    width: 260px;
+    height: 260px;
+    left: 30%;
+    bottom: -100px;
+    background: rgba(240, 197, 158, 0.28);
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__flower {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    left: 46%;
+    top: 24px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(50px, 7vh, 90px) 40px clamp(50px, 7vh, 90px) 80px;
+    background: rgba(255, 253, 248, 0.55);
+    backdrop-filter: blur(6px);
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__eyebrow {
+    margin: 0 0 18px;
+    color: #a97e3d;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__heading {
+    margin: 0;
+    max-width: 520px;
+    color: #2a2620;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 4.6vw, 72px);
+    line-height: 1.06;
+    font-weight: 400;
+    letter-spacing: -1px;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 26px 0 18px;
+    color: #c6a15b;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__divider span {
+    width: 60px;
+    height: 1px;
+    background: #c6a15b;
+    display: inline-block;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__subheading {
+    max-width: 440px;
+    margin: 0;
+    color: #4c463d;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.6;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__description {
+    max-width: 440px;
+    margin: 18px 0 0;
+    color: #6b6459;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 34px;
+    min-width: 190px;
+    min-height: 50px;
+    padding: 13px 26px;
+    border-radius: 4px;
+    background: #a97e3d;
+    color: #fffaf2;
+    border: 1px solid #a97e3d;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__button:hover {
+    background: #8a6530;
+    border-color: #8a6530;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__media {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__box-prop {
+    position: absolute;
+    left: 8%;
+    bottom: 10%;
+    width: 140px;
+    height: 90px;
+    border: 1px solid rgba(169, 126, 61, 0.35);
+    border-radius: 6px;
+    transform: rotate(-6deg);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__box-prop::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    bottom: -1px;
+    width: 10px;
+    transform: translateX(-50%);
+    border-left: 1px solid rgba(169, 126, 61, 0.35);
+    border-right: 1px solid rgba(169, 126, 61, 0.35);
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__image,
+  .section-{{ section.id }} .reeva-story-hero__placeholder {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(360px, 62vh, 780px);
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    box-shadow: -20px 0 60px rgba(60, 44, 20, 0.08);
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #f6ecdc 0%, #efdcc0 100%);
+  }
+
+  .section-{{ section.id }} .reeva-story-hero__placeholder-svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.4;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }} .reeva-story-hero__wrapper {
+      grid-template-columns: 48% 52%;
+    }
+
+    .section-{{ section.id }} .reeva-story-hero__content {
+      padding: 50px 30px 50px 40px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }} .reeva-story-hero__wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: auto;
+    }
+
+    .section-{{ section.id }} .reeva-story-hero__media {
+      order: 1;
+      min-height: 360px;
+    }
+
+    .section-{{ section.id }} .reeva-story-hero__image,
+    .section-{{ section.id }} .reeva-story-hero__placeholder {
+      min-height: 360px;
+    }
+
+    .section-{{ section.id }} .reeva-story-hero__content {
+      order: 2;
+      padding: 36px 24px 46px;
+      text-align: center;
+      align-items: center;
+      background: rgba(255, 253, 248, 0.75);
+    }
+
+    .section-{{ section.id }} .reeva-story-hero__heading,
+    .section-{{ section.id }} .reeva-story-hero__subheading,
+    .section-{{ section.id }} .reeva-story-hero__description {
+      max-width: 100%;
+    }
+
+    .section-{{ section.id }} .reeva-story-hero__divider {
+      justify-content: center;
+    }
+
+    .section-{{ section.id }} .reeva-story-hero__flower {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Reeva Our Story Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading (optional)",
+      "default": "Our Journey"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Jewellery crafted with purpose. Worn with pride."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Extra description (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "flatlay_image",
+      "label": "Flat-lay jewelry image",
+      "info": "Recommended: a soft, warm-toned flat-lay of rings, bracelets and pendants, roughly 1600x1400px or larger."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorative_accents",
+      "label": "Show soft decorative accents (blurred glow + line-art flower)",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reeva Our Story Hero"
+    }
+  ]
+}
+{% endschema %}

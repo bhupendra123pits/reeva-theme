@@ -623,43 +623,47 @@
         "occasion_Ez3KJk": {
           "type": "occasion",
           "settings": {
+            "image": "shopify://shop_images/Fresh_Picks.png",
             "large_card": true,
             "badge": "fresh  picks",
             "title": "Everyday Elegance",
             "text": "Subtle rings, earrings and pendants designed for daily comfort.",
             "button_label": "Shop Everyday",
-            "link": ""
+            "link": "shopify://collections/everyday-shine"
           }
         },
         "occasion_hTMTFH": {
           "type": "occasion",
           "settings": {
+            "image": "shopify://shop_images/In_Vogue.png",
             "large_card": false,
             "badge": "in vogue",
             "title": "Workwear Jewellery",
-            "text": "Polished pieces that feel refined, light and easy to style.",
+            "text": "Refined\nand effortlessly stylish.",
             "button_label": "Shop Workwear",
-            "link": ""
+            "link": "shopify://collections/in-vogue"
           }
         },
         "occasion_rqaDEi": {
           "type": "occasion",
           "settings": {
+            "image": "shopify://shop_images/Festive_Sparkel.png",
             "large_card": false,
             "badge": "Festive sparkle",
             "title": "Festive Glow",
-            "text": "Elegant jewellery for celebrations, rituals and family gatherings.",
+            "text": "Stylish jewelry for family and festive moments.",
             "button_label": "Shop Festive",
-            "link": ""
+            "link": "shopify://collections/festive-sparkle"
           }
         },
         "occasion_hcmDPC": {
           "type": "occasion",
           "settings": {
+            "image": "shopify://shop_images/Gifting.png",
             "large_card": false,
             "badge": "Gifting",
             "title": "Meaningful Gifts",
-            "text": "Thoughtful picks for birthdays, anniversaries and special moments.",
+            "text": "Meaningful gifts for life’s \nspecial occasions.",
             "button_label": "Shop Gifts",
             "link": ""
           }
@@ -667,6 +671,7 @@
         "occasion_9i8zwD": {
           "type": "occasion",
           "settings": {
+            "image": "shopify://shop_images/Weeding_and_Party.png",
             "large_card": true,
             "badge": "Celebration",
             "title": "Wedding & Party",
@@ -690,15 +695,15 @@
         "subheading": "Discover elegant pieces for daily wear, celebrations, gifting and meaningful occasions.",
         "layout_style": "bento",
         "main_button_label": "Explore Occasion Edit",
-        "main_button_link": "",
+        "main_button_link": "shopify://collections",
         "background_color": "#fffaf2",
         "card_background": "#f8f2e8",
         "heading_color": "#282828",
         "text_color": "#555555",
         "accent_color": "#267870",
         "border_color": "#eadcc7",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "padding_top": 20,
+        "padding_bottom": 44
       }
     },
     "reeva_image_text_banner_jn73tj": {
@@ -898,7 +903,7 @@
         "feature_button": "Shop Gift Collection",
         "feature_link": "",
         "main_button_label": "Explore All Gifts",
-        "main_button_link": "",
+        "main_button_link": "shopify://collections/for-her",
         "background_color": "#fffaf2",
         "card_background": "#f8f2e8",
         "heading_color": "#282828",
