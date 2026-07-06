@@ -1,0 +1,170 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+
+<section class="reeva-woman-section">
+
+  <div class="reeva-woman-image-col">
+    <div class="reeva-torn-paper">
+      <div class="reeva-woman-img-wrap">
+        <img
+          src="{{ section.settings.woman_image | image_url: width: 600 }}"
+          alt="The Reeva Woman"
+          class="reeva-woman-img"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="reeva-woman-text-col">
+    <h2 class="reeva-woman-heading">
+      {{ section.settings.heading_plain }}
+      <span class="reeva-woman-script">{{ section.settings.heading_script }}</span>
+    </h2>
+    <p class="reeva-woman-body">{{ section.settings.body_text }}</p>
+  </div>
+
+</section>
+
+<style>
+.reeva-woman-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 60px;
+  background: var(--color-background, #fffaf2);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Image column */
+.reeva-woman-image-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Torn paper effect */
+.reeva-torn-paper {
+  position: relative;
+  padding: 20px;
+}
+
+.reeva-torn-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #e8d5b7;
+  border-radius: 2px;
+  transform: rotate(-5deg);
+  z-index: 0;
+  box-shadow: 4px 6px 16px rgba(0,0,0,0.12);
+}
+
+.reeva-torn-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f0e0c4;
+  border-radius: 2px;
+  transform: rotate(1.5deg);
+  z-index: 0;
+  box-shadow: 2px 4px 10px rgba(0,0,0,0.08);
+}
+
+.reeva-woman-img-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.reeva-woman-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Text column */
+.reeva-woman-text-col {
+  padding-left: 20px;
+}
+
+.reeva-woman-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 400;
+  color: #1f2024;
+  line-height: 1.2;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reeva-woman-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 4.5vw, 66px);
+  font-weight: 400;
+  color: #1f2024;
+  line-height: 1;
+}
+
+.reeva-woman-body {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #4a4a4a;
+  font-family: 'Inter', Arial, sans-serif;
+  max-width: 540px;
+}
+
+/* Mobile */
+@media screen and (max-width: 749px) {
+  .reeva-woman-section {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 50px 24px;
+  }
+  .reeva-woman-text-col {
+    padding-left: 0;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "The Reeva Woman",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "woman_image",
+      "label": "Lifestyle image"
+    },
+    {
+      "type": "text",
+      "id": "heading_plain",
+      "label": "Heading — plain text",
+      "default": "The Reeva"
+    },
+    {
+      "type": "text",
+      "id": "heading_script",
+      "label": "Heading — script word",
+      "default": "Woman"
+    },
+    {
+      "type": "textarea",
+      "id": "body_text",
+      "label": "Body paragraph",
+      "default": "She knows her heart and trusts her instincts. A timeless blend of modern confidence and quiet elegance. She moves through the world with grace and purpose — celebrating every milestone, every quiet moment, every story worth telling. For her, jewellery is not just an adornment. It is an expression of who she is, where she has been, and the beauty she carries within. She is the Reeva Woman."
+    }
+  ],
+  "presets": [
+    {
+      "name": "The Reeva Woman"
+    }
+  ]
+}
+{% endschema %}

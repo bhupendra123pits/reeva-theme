@@ -48,12 +48,28 @@
         "heading",
         "page-content"
       ],
+      "disabled": true,
       "settings": {
         "content_direction": "column",
         "gap": 32,
         "color_scheme": "",
         "padding-block-start": 40,
         "padding-block-end": 80
+      }
+    },
+    "reeva_our_story_hero_d9E38K": {
+      "type": "reeva-our-story-hero",
+      "name": "Reeva Our Story Hero",
+      "settings": {
+        "eyebrow": "Our Journey",
+        "heading": "Our Story",
+        "subheading": "Behind every piece is a story worth telling — a promise, a milestone, a quiet moment made permanent.We craft with intention, choosing materials and details that honour that story.The result is jewellery that doesn't just decorate, but belongs to you.",
+        "description": "",
+        "flatlay_image": "shopify://shop_images/our_story_09165d6c-3e70-4013-9b33-8e67c8c9a60c.png",
+        "flatlay_image_mobile": "shopify://shop_images/hero-mobil-img_a07ea3fa-2ca0-4040-bd9a-9dbac7caee4f.png",
+        "button_text": "",
+        "button_link": "",
+        "show_decorative_accents": true
       }
     },
     "section_nkGyTD": {
@@ -197,6 +213,7 @@
         "image_aXWYPd",
         "group_qCcwK4"
       ],
+      "disabled": true,
       "name": "t:names.image_with_text",
       "settings": {
         "content_direction": "row",
@@ -224,298 +241,6 @@
         "gradient_direction": "to top",
         "padding-block-start": 40,
         "padding-block-end": 40
-      }
-    },
-    "section_nKCEQq": {
-      "type": "section",
-      "blocks": {
-        "text_qeRiqF": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<h2>Frequently asked questions</h2>",
-            "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "left",
-            "type_preset": "h3",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "accordion_t6xFjN": {
-          "type": "accordion",
-          "name": "t:names.accordion",
-          "settings": {
-            "icon": "caret",
-            "dividers": true,
-            "type_preset": "h5",
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "accordion_row_x4iaq8": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "What is the return policy?",
-                "open_by_default": false,
-                "icon": "none",
-                "width": 20
-              },
-              "blocks": {
-                "text_86ytAB": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Our goal is for every customer to be totally satisfied with their purchase. If this isn't the case, let us know and we'll do our best to work with you to make it right.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_86ytAB"
-              ]
-            },
-            "accordion_row_ptdc6z": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "Are any purchases final sale?",
-                "open_by_default": false,
-                "icon": "none",
-                "width": 20
-              },
-              "blocks": {
-                "text_GQUawk": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>We are unable to accept returns on certain items. These will be carefully marked before purchase.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_GQUawk"
-              ]
-            },
-            "accordion_row_TDnXqn": {
-              "type": "_accordion-row",
-              "name": "t:names.accordion_row",
-              "settings": {
-                "heading": "When will I get my order?",
-                "open_by_default": false,
-                "icon": "none",
-                "width": 20
-              },
-              "blocks": {
-                "text_3tw4yp": {
-                  "type": "text",
-                  "name": "t:names.text",
-                  "settings": {
-                    "text": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_3tw4yp"
-              ]
-            },
-            "accordion_row_gXBe7i": {
-              "type": "_accordion-row",
-              "name": "t:names.accordion_row",
-              "settings": {
-                "heading": "Where are your products manufactured?",
-                "open_by_default": false,
-                "icon": "none",
-                "width": 20
-              },
-              "blocks": {
-                "text_hnrP8M": {
-                  "type": "text",
-                  "name": "t:names.text",
-                  "settings": {
-                    "text": "<p>Our products are manufactured both locally and globally. We carefully select our manufacturing partners to ensure our products are high quality and a fair value.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_hnrP8M"
-              ]
-            },
-            "accordion_row_RaYpr3": {
-              "type": "_accordion-row",
-              "name": "t:names.accordion_row",
-              "settings": {
-                "heading": "How much does shipping cost?",
-                "open_by_default": false,
-                "icon": "none",
-                "width": 20
-              },
-              "blocks": {
-                "text_Xc44WL": {
-                  "type": "text",
-                  "name": "t:names.text",
-                  "settings": {
-                    "text": "<p>Shipping is calculated based on your location and the items in your order. You will always know the shipping price before you purchase.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_Xc44WL"
-              ]
-            }
-          },
-          "block_order": [
-            "accordion_row_x4iaq8",
-            "accordion_row_ptdc6z",
-            "accordion_row_TDnXqn",
-            "accordion_row_gXBe7i",
-            "accordion_row_RaYpr3"
-          ]
-        }
-      },
-      "block_order": [
-        "text_qeRiqF",
-        "accordion_t6xFjN"
-      ],
-      "name": "t:names.faq_section",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 32,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 48,
-        "padding-block-end": 48
       }
     },
     "section_wqktRa": {
@@ -565,7 +290,7 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<p>💎 Certified Quality<br/></p>",
+                "text": "<p>Certified Quality<br/></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
@@ -663,7 +388,7 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<p>🌱 Ethically Sourced</p>",
+                "text": "<p>Ethically Sourced</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
@@ -761,7 +486,7 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<p>❤️ Crafted with Love</p>",
+                "text": "<p>Crafted with Love</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
@@ -849,12 +574,388 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "reeva_women_ourstory_g7pBLq": {
+      "type": "reeva-women-ourstory",
+      "name": "The Reeva Woman",
+      "settings": {
+        "woman_image": "shopify://shop_images/women-ourstory-page.png",
+        "heading_plain": "The Reeva",
+        "heading_script": "Woman",
+        "body_text": "She knows her heart and trusts her instincts. A timeless blend of modern confidence and quiet elegance. She moves through the world with grace and purpose — celebrating every milestone, every quiet moment, every story worth telling. For her, jewellery is not just an adornment. It is an expression of who she is, where she has been, and the beauty she carries within. She is the Reeva Woman."
+      }
+    },
+    "media_with_content_GyHrBB": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Festive_Sparkel.png",
+            "link": "",
+            "video_loop": true,
+            "video_autoplay": false,
+            "image_position": "cover",
+            "video_position": "cover"
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-end",
+            "vertical_alignment_flex_direction_column": "space-between",
+            "gap": 24
+          },
+          "blocks": {
+            "group_33DFk6": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_in3yJr": {
+                  "type": "text",
+                  "name": "t:names.heading",
+                  "settings": {
+                    "text": "<p>An ode to India</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "custom",
+                    "font": "var(--font-heading--family)",
+                    "font_size": "3.5rem",
+                    "line_height": "tight",
+                    "letter_spacing": "tight",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "#000000",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_wbaLUN": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>A place where traditions and modernity thrive together. Where centuries old heritage shapes the way we create and is reimagined for modern times in our craft. India's qisse, kahaniyaan, our arts, literature, and philosophies that speak to the soul, dwell in our jewels and forge a deep connection with all our five senses! These legacies have inspired our jewels that will fill you with enchantment, and make the legends come alive as you feel the artistry in your very soul!</p>",
+                    "width": "100%",
+                    "max_width": "narrow",
+                    "alignment": "center",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "loose",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "#000000",
+                    "background": false,
+                    "background_color": "#F3F2F1",
+                    "corner_radius": 0,
+                    "padding-block-start": 34,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_in3yJr",
+                "text_wbaLUN"
+              ]
+            },
+            "button_cNxWbx": {
+              "type": "button",
+              "settings": {
+                "label": "Shop now",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_33DFk6",
+            "button_cNxWbx"
+          ]
+        }
+      },
+      "name": "t:names.editorial",
+      "settings": {
+        "media_position": "right",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "section_width": "full-width",
+        "extend_media": true,
+        "color_scheme": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "section_nKCEQq": {
+      "type": "section",
+      "blocks": {
+        "text_qeRiqF": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>Reeva Policies</h2>",
+            "width": "fit-content",
+            "max_width": "narrow",
+            "alignment": "left",
+            "type_preset": "h3",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "accordion_t6xFjN": {
+          "type": "accordion",
+          "name": "t:names.accordion",
+          "settings": {
+            "icon": "caret",
+            "dividers": true,
+            "type_preset": "h5",
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "accordion_row_x4iaq8": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Reeva Sales Return Policy",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_86ytAB": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>1. What is the Sales Return Policy?</strong></p><p>Indriya offers a No Question Asked Return Policy within the specified return period, allowing customers to request a return for a product of equal or higher value, subject to availability.</p><p> <strong>2. What is the timeframe for initiating a return?</strong></p><p>Jewellery must be returned within 15 days of purchase. Gold Coins & Bars must be returned within 2 days of purchase. </p><p> <strong>3. What are the conditions & documents required to return products to Indriya?</strong></p><p>Jewellery must be in its original condition, without any tampering, alteration, misuse, breakage, mishandling, chemical exposure, or repairs. Customers must present the original Tax Invoice or Certificate of Authenticity.</p><p> <strong>4. Can someone else return a product on behalf of the original customer?</strong></p><p>Yes, an authorized representative can return a product with an authorization letter from the original customer, including proof of identity as specified in the detailed policy. </p><p> <strong>5. How are the returns processed?</strong></p><p>Returns are issued in the form of a Credit Note equivalent to the Net Bill Value of the original purchase.</p><p> <strong>6. Are there any non-returnable items?</strong></p><p>Certain items such as customized or personalized products, and solitaires of weight higher than 2 Carat are non returnable.</p><p> <strong>7. Can I get a money back or cash refund against a Sales Return?</strong></p><p>No, a Sales Return can be exchanged against a purchase of another product from the store of equal or higher value. </p><p> <strong>8. What is the process for damaged or defective items?</strong></p><p>Customers must report damaged or defective items within 15 days of purchase. Indriya reserves the right to inspect and determine the appropriate resolution, which may include return, replacement, exchange, or repair. </p><p> <strong>9. How can I contact Indriya regarding returns?</strong></p><p>Customers can visit Indriya Stores or call our customer service team at 1800-210-8383.</p><p> <strong>10. Where can customers seek sales return from Indriya?</strong></p><p>Customers can seek sales return from any Indriya store across India. </p><p>This FAQ summarizes key points from Indriya Sales Return Policy to provide clarity and guidance to customers. For further details, please refer to the complete policy available on our website or contact our customer service team.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_86ytAB"
+              ]
+            },
+            "accordion_row_ptdc6z": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Reeva Exchange Programme(IEP)",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_GQUawk": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>1. What is the timeframe for initiating an exchange?</strong></p><p>Jewellery can be exchanged after 15 days from the date of purchase. Exchange of Gold Coins & Bars must be initiated after 2 days of purchase.</p><p> <strong>2. What are the conditions for exchanging jewellery under Indriya Exchange Programme (IEP)?</strong></p><p>Jewellery must have been purchased from Indriya and accompanied by the original Tax Invoice or Certificate of Authenticity to be eligible for exchange.</p><p> <strong>3. Can someone else exchange a product on behalf of the original customer?</strong></p><p>Yes, an authorized representative can exchange a product by signing the Indriya Exchange/Buyback Programme Request Form.</p><p> <strong>4. How is the exchange value determined?</strong></p><p>The exchange value is determined based on prevailing rates of metals and stones at the time of exchange, considering the net weight of metal and stones brought for exchange. Discounts offered during the original purchase are deducted from this value, while making charges and taxes are not considered. </p><p> <strong>5. How is the exchange value provided to customers?</strong></p><p>Exchanges are issued in the form of a Credit Note equivalent to the determined exchange value of the jewellery, valid for 30 days from the date of issuance. </p><p> <strong>6. Can a customer get a money back or cash refund against the Indriya Exchange Programme (IEP)?</strong></p><p>No, Products brought for IEP can’t be exchanged against a Cash Refund.</p><p> <strong>7. What items are excluded from exchange?</strong></p><p>Non-exchangeable items include fixed price products, solitaires higher than 2 carats.</p><p> <strong>8. What is the process for damaged or defective items brought for exchange?</strong></p><p>Indriya reserves the right to inspect items and determine exchange eligibility. Items with variations from the Certificate of Authenticity undergo quality inspection, with evaluation results shared within 7 days at the customer’s risk.</p><p> <strong>9. How can I contact Indriya regarding exchanges or other inquiries?</strong></p><p>For inquiries about exchanges, buybacks, refunds, or other matters, please contact our customer service team at 1800-210-8383. </p><p> <strong>10. What are the additional requirements for exchanges involving Rs. 2.0 L or more?</strong></p><p>Customers must provide a self-attested PAN Card copy and be physically available to complete the exchange transaction.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_GQUawk"
+              ]
+            },
+            "accordion_row_TDnXqn": {
+              "type": "_accordion-row",
+              "name": "t:names.accordion_row",
+              "settings": {
+                "heading": "Reeva Warranty Policy",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "text_3tw4yp": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p><strong>1. What is the duration of the Indriya Warranty?</strong></p><p>The Indriya Warranty is valid for one year from the date of purchase.</p><p> <strong>2. What does the Indriya Warranty cover?</strong></p><p>It covers manufacturing defects and pre-existing damage to precious metals due to faulty setting. </p><p> <strong>3. What are the exclusions to the Indriya Warranty?</strong></p><p>Exclusions include damage due to failure to follow Indriya Jewellery Care instructions, natural decay of materials under certain circumstances, customized designs of delicate nature informed at the time of order, accidents, misuse, or alterations made by a third party.</p><p> <strong>4. How does Indriya handle repairs or replacements under warranty?</strong></p><p>Indriya will repair the defective item free of labor cost during the warranty period. If repair isn't possible, they will replace it with a similar item. If neither repair nor replacement is feasible, Indriya will refund the customer based on similar gold and stone quality and weight. </p><p> <strong>5. What documents are required for a warranty claim?</strong></p><p>Customers need to provide the original Tax Invoice, Certificate of Authenticity, and Warranty Certificate when making a warranty claim.</p><p> <strong>6. Is the Indriya Warranty transferable?</strong></p><p>Yes, the warranty can be transferred to another owner if the jewellery is gifted. The new owner must produce the original Tax Invoice and Certificate of Authenticity. For claims as a done (a person who receives the gift), KYC documents like photo ID proof and address proof are required. </p><p> <strong>7. What actions void the Indriya Warranty?</strong></p><p>Unauthorized repairs or alterations to the jewellery will void the existing warranty.</p><p> <strong>8. How can customers file a warranty claim?</strong></p><p>Customers should visit the Indriya Store where the jewellery was originally purchased, provide the defective jewellery, broken parts (if any), Tax Invoice, and Certificate of Authenticity. Customers will be issued a Jewellery Service Form and informed about repair/replacement timelines. </p><p> <strong>9. What should customers keep in mind about the Indriya Warranty?</strong></p><p>Customers should review the warranty terms before purchase to understand coverage, limitations, and requirements. It's essential to keep all relevant documentation for future warranty claims.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_3tw4yp"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_row_x4iaq8",
+            "accordion_row_ptdc6z",
+            "accordion_row_TDnXqn"
+          ]
+        }
+      },
+      "block_order": [
+        "text_qeRiqF",
+        "accordion_t6xFjN"
+      ],
+      "name": "t:names.faq_section",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "flex-start",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
     }
   },
   "order": [
     "main",
+    "reeva_our_story_hero_d9E38K",
     "section_nkGyTD",
-    "section_nKCEQq",
-    "section_wqktRa"
+    "section_wqktRa",
+    "reeva_women_ourstory_g7pBLq",
+    "media_with_content_GyHrBB",
+    "section_nKCEQq"
   ]
 }
