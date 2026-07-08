@@ -526,7 +526,7 @@
             "title": "Necklaces",
             "text": "Timeless pendants and necklaces to cherish.",
             "button_label": "Explore Necklaces",
-            "link": "shopify://pages/necklaces"
+            "link": "shopify://collections/necklaces"
           }
         },
         "category_pUbnPq": {
@@ -852,19 +852,21 @@
         "gift_card_CkGdz8": {
           "type": "gift_card",
           "settings": {
+            "image": "shopify://shop_images/Gift-forher.png",
             "badge": "For Her",
             "title": "Gifts for Her",
             "text": "Elegant pieces for someone special.",
-            "link": ""
+            "link": "shopify://collections/for-her"
           }
         },
         "gift_card_HKfcQU": {
           "type": "gift_card",
           "settings": {
+            "image": "shopify://shop_images/Anniversary-Gift_edf5c668-e913-4d56-9f15-70c81c9e6c32.png",
             "badge": "Anniversary",
             "title": "Anniversary Gifts",
             "text": "Timeless jewellery for meaningful milestones.",
-            "link": ""
+            "link": "shopify://collections/anniversary"
           }
         },
         "gift_card_8wdQJY": {
@@ -879,6 +881,7 @@
         "gift_card_KQhaAm": {
           "type": "gift_card",
           "settings": {
+            "image": "shopify://shop_images/Diamond-gifts.png",
             "badge": "Premium",
             "title": "Diamond Gifts",
             "text": "Sparkling gifts with a refined finish.",
@@ -897,6 +900,7 @@
         "kicker": "Gift Edit",
         "heading": "Find the perfect gift",
         "subheading": "Thoughtful jewellery gifts for birthdays, anniversaries, celebrations and everyday moments.",
+        "feature_image": "shopify://shop_images/Reeva-giftbox.png",
         "feature_badge": "Reeva Gift Box",
         "feature_heading": "Wrapped with meaning",
         "feature_text": "Choose elegant pieces made for memorable gifting, finished with a refined Reeva.life touch.",
