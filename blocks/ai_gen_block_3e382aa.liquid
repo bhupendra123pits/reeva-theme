@@ -1,0 +1,828 @@
+{% doc %}
+  @prompt
+    Create a Fit Guide block for the product page in the Horizon theme. It should: appear as a clickable "Fit Guide" link or button on the product page that opens a modal/popup, inside the modal show a size guide table (e.g. ring sizes with diameter/circumference in mm and US/UK/EU sizes, and necklace chain length guide with visual reference), be fully customizable from the theme editor (allow merchant to upload a fit guide image and/or add custom text/table content), match the existing typography and button styles of the theme, be mobile responsive, and have a close button to dismiss the modal.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-fit-guide-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+  }
+
+  .ai-fit-guide-trigger-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    border: {{ block.settings.button_border_width }}px solid {{ block.settings.button_border }};
+    border-radius: {{ block.settings.button_border_radius }}px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .ai-fit-guide-trigger-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background }};
+    color: {{ block.settings.button_hover_text }};
+    border-color: {{ block.settings.button_hover_border }};
+  }
+
+  .ai-fit-guide-trigger-icon-{{ ai_gen_id }} {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .ai-fit-guide-modal-overlay-{{ ai_gen_id }} {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 2147483646;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .ai-fit-guide-modal-overlay-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ai-fit-guide-modal-{{ ai_gen_id }} {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: {{ block.settings.modal_max_width }}px;
+    max-height: 90vh;
+    background-color: {{ block.settings.modal_background }};
+    border-radius: {{ block.settings.modal_border_radius }}px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    z-index: 2147483647;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+  }
+
+  .ai-fit-guide-modal-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .ai-fit-guide-modal-header-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    border-bottom: 1px solid {{ block.settings.modal_border_color }};
+  }
+
+  .ai-fit-guide-modal-title-{{ ai_gen_id }} {
+    margin: 0;
+    font-size: 24px;
+    color: {{ block.settings.modal_heading_color }};
+    font-family: var(--font-heading-family);
+  }
+
+  .ai-fit-guide-close-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: {{ block.settings.modal_text_color }};
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-fit-guide-close-{{ ai_gen_id }}:hover {
+    opacity: 1;
+  }
+
+  .ai-fit-guide-modal-body-{{ ai_gen_id }} {
+    padding: 32px;
+    overflow-y: auto;
+    min-height: 0;
+    flex-grow: 1;
+  }
+
+  .ai-fit-guide-table-wrapper-{{ ai_gen_id }} {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ai-fit-guide-content-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .ai-fit-guide-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .ai-fit-guide-text-{{ ai_gen_id }} {
+    color: {{ block.settings.modal_text_color }};
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .ai-fit-guide-table-{{ ai_gen_id }} {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+
+  .ai-fit-guide-table-{{ ai_gen_id }} th,
+  .ai-fit-guide-table-{{ ai_gen_id }} td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid {{ block.settings.modal_border_color }};
+    font-size: 13px;
+  }
+
+  .ai-fit-guide-table-{{ ai_gen_id }} th {
+    background-color: {{ block.settings.table_header_background }};
+    color: {{ block.settings.modal_heading_color }};
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-fit-guide-table-{{ ai_gen_id }} td {
+    color: {{ block.settings.modal_text_color }};
+  }
+
+  .ai-fit-guide-table-{{ ai_gen_id }} tr:last-child td {
+    border-bottom: none;
+  }
+
+  .ai-fit-guide-empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-style: italic;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-fit-guide-modal-{{ ai_gen_id }} {
+      width: 95%;
+      max-height: 85vh;
+    }
+
+    .ai-fit-guide-modal-header-{{ ai_gen_id }} {
+      padding: 20px 24px;
+    }
+
+    .ai-fit-guide-modal-title-{{ ai_gen_id }} {
+      font-size: 20px;
+    }
+
+    .ai-fit-guide-modal-body-{{ ai_gen_id }} {
+      padding: 24px;
+    }
+
+    .ai-fit-guide-table-{{ ai_gen_id }} th,
+    .ai-fit-guide-table-{{ ai_gen_id }} td {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .ai-fit-guide-table-{{ ai_gen_id }} th {
+      font-size: 11px;
+    }
+  }
+{% endstyle %}
+
+<fit-guide-{{ ai_gen_id }} class="ai-fit-guide-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <button
+    class="ai-fit-guide-trigger-{{ ai_gen_id }}"
+    aria-label="Open fit guide"
+    aria-expanded="false"
+  >
+    <svg
+      class="ai-fit-guide-trigger-icon-{{ ai_gen_id }}"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+      <polyline points="14 2 14 8 20 8"></polyline>
+      <line x1="12" y1="18" x2="12" y2="12"></line>
+      <line x1="9" y1="15" x2="15" y2="15"></line>
+    </svg>
+    {{ block.settings.button_label }}
+  </button>
+
+  <div class="ai-fit-guide-modal-overlay-{{ ai_gen_id }}"></div>
+
+  <div class="ai-fit-guide-modal-{{ ai_gen_id }}" role="dialog" aria-modal="true" aria-labelledby="ai-fit-guide-title-{{ ai_gen_id }}">
+    <div class="ai-fit-guide-modal-header-{{ ai_gen_id }}">
+      <h2 class="ai-fit-guide-modal-title-{{ ai_gen_id }}" id="ai-fit-guide-title-{{ ai_gen_id }}">
+        {{ block.settings.modal_title }}
+      </h2>
+      <button
+        class="ai-fit-guide-close-{{ ai_gen_id }}"
+        aria-label="Close fit guide"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="ai-fit-guide-modal-body-{{ ai_gen_id }}">
+      <div class="ai-fit-guide-content-{{ ai_gen_id }}">
+        {% if block.settings.guide_image != blank or block.settings.guide_text != blank %}
+          {% if block.settings.guide_image != blank %}
+            <img
+              src="{{ block.settings.guide_image | image_url: width: 1200 }}"
+              alt="{{ block.settings.guide_image.alt | escape }}"
+              class="ai-fit-guide-image-{{ ai_gen_id }}"
+              loading="lazy"
+              width="{{ block.settings.guide_image.width }}"
+              height="{{ block.settings.guide_image.height }}"
+            >
+          {% endif %}
+
+          {% if block.settings.guide_text != blank %}
+            <div class="ai-fit-guide-text-{{ ai_gen_id }}">
+              {{ block.settings.guide_text }}
+            </div>
+          {% endif %}
+
+          {% if block.settings.show_size_table %}
+            <div class="ai-fit-guide-table-wrapper-{{ ai_gen_id }}">
+              <table class="ai-fit-guide-table-{{ ai_gen_id }}">
+                <thead>
+                  <tr>
+                    <th>{{ block.settings.table_header_1 }}</th>
+                    <th>{{ block.settings.table_header_2 }}</th>
+                    <th>{{ block.settings.table_header_3 }}</th>
+                    <th>{{ block.settings.table_header_4 }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for i in (1..8) %}
+                    {% liquid
+                      assign col1_key = 'table_row_' | append: i | append: '_col1'
+                      assign col2_key = 'table_row_' | append: i | append: '_col2'
+                      assign col3_key = 'table_row_' | append: i | append: '_col3'
+                      assign col4_key = 'table_row_' | append: i | append: '_col4'
+                      
+                      assign col1 = block.settings[col1_key]
+                      assign col2 = block.settings[col2_key]
+                      assign col3 = block.settings[col3_key]
+                      assign col4 = block.settings[col4_key]
+                    %}
+                    
+                    {% if col1 != blank or col2 != blank or col3 != blank or col4 != blank %}
+                      <tr>
+                        <td>{{ col1 }}</td>
+                        <td>{{ col2 }}</td>
+                        <td>{{ col3 }}</td>
+                        <td>{{ col4 }}</td>
+                      </tr>
+                    {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        {% else %}
+          <div class="ai-fit-guide-empty-state-{{ ai_gen_id }}">
+            Add an image or text content to display your fit guide
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</fit-guide-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FitGuide{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        if (this.isInitialized) {
+          this.appendModalToBody();
+          return;
+        }
+
+        this.trigger = this.querySelector('.ai-fit-guide-trigger-{{ ai_gen_id }}');
+        this.modal = this.querySelector('.ai-fit-guide-modal-{{ ai_gen_id }}');
+        this.overlay = this.querySelector('.ai-fit-guide-modal-overlay-{{ ai_gen_id }}');
+        this.closeButton = this.querySelector('.ai-fit-guide-close-{{ ai_gen_id }}');
+
+        this.originalOverflow = '';
+        this.appendModalToBody();
+        this.setupEventListeners();
+        this.isInitialized = true;
+      }
+
+      disconnectedCallback() {
+        if (this.modal?.parentNode === document.body) {
+          this.appendChild(this.modal);
+        }
+
+        if (this.overlay?.parentNode === document.body) {
+          this.appendChild(this.overlay);
+        }
+      }
+
+      appendModalToBody() {
+        if (this.overlay && this.overlay.parentNode !== document.body) {
+          document.body.appendChild(this.overlay);
+        }
+
+        if (this.modal && this.modal.parentNode !== document.body) {
+          document.body.appendChild(this.modal);
+        }
+      }
+
+      setupEventListeners() {
+        this.trigger.addEventListener('click', () => this.openModal());
+        this.closeButton.addEventListener('click', () => this.closeModal());
+        this.overlay.addEventListener('click', () => this.closeModal());
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && this.modal.classList.contains('active')) {
+            this.closeModal();
+          }
+        });
+      }
+
+      openModal() {
+        this.appendModalToBody();
+        this.modal.classList.add('active');
+        this.overlay.classList.add('active');
+        this.trigger.setAttribute('aria-expanded', 'true');
+        this.originalOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        this.closeButton.focus();
+      }
+
+      closeModal() {
+        this.modal.classList.remove('active');
+        this.overlay.classList.remove('active');
+        this.trigger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = this.originalOverflow;
+
+        this.trigger.focus();
+      }
+    }
+
+    if (!customElements.get('fit-guide-{{ ai_gen_id }}')) {
+      customElements.define('fit-guide-{{ ai_gen_id }}', FitGuide{{ ai_gen_id }});
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Fit guide",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Fit Guide"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Background",
+      "default": "#3f8984"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border",
+      "label": "Border",
+      "default": "#3f8984"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Hover background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Hover text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border",
+      "label": "Hover border",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Modal"
+    },
+    {
+      "type": "text",
+      "id": "modal_title",
+      "label": "Title",
+      "default": "Fit Guide"
+    },
+    {
+      "type": "range",
+      "id": "modal_max_width",
+      "label": "Maximum width",
+      "min": 400,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "modal_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "modal_background",
+      "label": "Background",
+      "default": "#f6f2ec"
+    },
+    {
+      "type": "color",
+      "id": "modal_heading_color",
+      "label": "Heading color",
+      "default": "#D4AF37"
+    },
+    {
+      "type": "color",
+      "id": "modal_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "modal_border_color",
+      "label": "Border color",
+      "default": "#0000000f"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "guide_image",
+      "label": "Guide image"
+    },
+    {
+      "type": "richtext",
+      "id": "guide_text",
+      "label": "Guide text",
+      "default": "<p>Use this section to provide detailed sizing information for your jewelry pieces.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Size table"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_size_table",
+      "label": "Show size table",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "table_header_background",
+      "label": "Header background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "table_header_1",
+      "label": "Header 1",
+      "default": "Size"
+    },
+    {
+      "type": "text",
+      "id": "table_header_2",
+      "label": "Header 2",
+      "default": "Diameter (mm)"
+    },
+    {
+      "type": "text",
+      "id": "table_header_3",
+      "label": "Header 3",
+      "default": "Circumference (mm)"
+    },
+    {
+      "type": "text",
+      "id": "table_header_4",
+      "label": "Header 4",
+      "default": "US Size"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 1"
+    },
+    {
+      "type": "text",
+      "id": "table_row_1_col1",
+      "label": "Column 1",
+      "default": "XS"
+    },
+    {
+      "type": "text",
+      "id": "table_row_1_col2",
+      "label": "Column 2",
+      "default": "14.9"
+    },
+    {
+      "type": "text",
+      "id": "table_row_1_col3",
+      "label": "Column 3",
+      "default": "46.8"
+    },
+    {
+      "type": "text",
+      "id": "table_row_1_col4",
+      "label": "Column 4",
+      "default": "4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 2"
+    },
+    {
+      "type": "text",
+      "id": "table_row_2_col1",
+      "label": "Column 1",
+      "default": "S"
+    },
+    {
+      "type": "text",
+      "id": "table_row_2_col2",
+      "label": "Column 2",
+      "default": "15.7"
+    },
+    {
+      "type": "text",
+      "id": "table_row_2_col3",
+      "label": "Column 3",
+      "default": "49.3"
+    },
+    {
+      "type": "text",
+      "id": "table_row_2_col4",
+      "label": "Column 4",
+      "default": "5"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 3"
+    },
+    {
+      "type": "text",
+      "id": "table_row_3_col1",
+      "label": "Column 1",
+      "default": "M"
+    },
+    {
+      "type": "text",
+      "id": "table_row_3_col2",
+      "label": "Column 2",
+      "default": "16.5"
+    },
+    {
+      "type": "text",
+      "id": "table_row_3_col3",
+      "label": "Column 3",
+      "default": "51.9"
+    },
+    {
+      "type": "text",
+      "id": "table_row_3_col4",
+      "label": "Column 4",
+      "default": "6"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 4"
+    },
+    {
+      "type": "text",
+      "id": "table_row_4_col1",
+      "label": "Column 1",
+      "default": "L"
+    },
+    {
+      "type": "text",
+      "id": "table_row_4_col2",
+      "label": "Column 2",
+      "default": "17.3"
+    },
+    {
+      "type": "text",
+      "id": "table_row_4_col3",
+      "label": "Column 3",
+      "default": "54.4"
+    },
+    {
+      "type": "text",
+      "id": "table_row_4_col4",
+      "label": "Column 4",
+      "default": "7"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 5"
+    },
+    {
+      "type": "text",
+      "id": "table_row_5_col1",
+      "label": "Column 1",
+      "default": "XL"
+    },
+    {
+      "type": "text",
+      "id": "table_row_5_col2",
+      "label": "Column 2",
+      "default": "18.2"
+    },
+    {
+      "type": "text",
+      "id": "table_row_5_col3",
+      "label": "Column 3",
+      "default": "57.2"
+    },
+    {
+      "type": "text",
+      "id": "table_row_5_col4",
+      "label": "Column 4",
+      "default": "8"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 6"
+    },
+    {
+      "type": "text",
+      "id": "table_row_6_col1",
+      "label": "Column 1"
+    },
+    {
+      "type": "text",
+      "id": "table_row_6_col2",
+      "label": "Column 2"
+    },
+    {
+      "type": "text",
+      "id": "table_row_6_col3",
+      "label": "Column 3"
+    },
+    {
+      "type": "text",
+      "id": "table_row_6_col4",
+      "label": "Column 4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 7"
+    },
+    {
+      "type": "text",
+      "id": "table_row_7_col1",
+      "label": "Column 1"
+    },
+    {
+      "type": "text",
+      "id": "table_row_7_col2",
+      "label": "Column 2"
+    },
+    {
+      "type": "text",
+      "id": "table_row_7_col3",
+      "label": "Column 3"
+    },
+    {
+      "type": "text",
+      "id": "table_row_7_col4",
+      "label": "Column 4"
+    },
+    {
+      "type": "paragraph",
+      "content": "Row 8"
+    },
+    {
+      "type": "text",
+      "id": "table_row_8_col1",
+      "label": "Column 1"
+    },
+    {
+      "type": "text",
+      "id": "table_row_8_col2",
+      "label": "Column 2"
+    },
+    {
+      "type": "text",
+      "id": "table_row_8_col3",
+      "label": "Column 3"
+    },
+    {
+      "type": "text",
+      "id": "table_row_8_col4",
+      "label": "Column 4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fit guide"
+    }
+  ]
+}
+{% endschema %}

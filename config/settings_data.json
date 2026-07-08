@@ -90,9 +90,9 @@
       "scheme-1": {
         "settings": {
           "background": "#f6f2ec",
-          "foreground_heading": "#000000",
+          "foreground_heading": "#d4af37",
           "foreground": "#000000cf",
-          "primary": "#c9a84c",
+          "primary": "#000000",
           "primary_hover": "#000000",
           "border": "#0000000f",
           "shadow": "#000000",
@@ -440,9 +440,9 @@
       },
       "scheme-bb683572-b13f-435d-a393-052d20d446d7": {
         "settings": {
-          "background": "#f6f2ec",
-          "foreground_heading": "#000000",
-          "foreground": "#000000cf",
+          "background": "#b38600",
+          "foreground_heading": "#ffffff",
+          "foreground": "#ffffff",
           "primary": "#000000cf",
           "primary_hover": "#000000",
           "border": "#0000000f",
