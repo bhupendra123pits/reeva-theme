@@ -29,7 +29,7 @@
             "modal_max_width": 700,
             "modal_border_radius": 14,
             "modal_background": "#f6f2ec",
-            "modal_heading_color": "#D4AF37",
+            "modal_heading_color": "#d4af37",
             "modal_text_color": "#000000",
             "modal_border_color": "#0000000f",
             "guide_text": "<p>Use this section to provide detailed sizing information for your jewelry pieces.</p>",
@@ -867,28 +867,31 @@
           "type": "collection_card",
           "settings": {
             "collection": "",
+            "image": "shopify://shop_images/Date_Night.png",
             "card_size": "large",
             "badge": "Everyday",
-            "title": "Everyday Elegance",
+            "title": "Date Night Jewellery",
             "text": "Minimal pieces made for daily wear and effortless styling.",
-            "button_label": "Shop Everyday",
-            "link": ""
+            "button_label": "Shop Date Night",
+            "link": "shopify://collections/date-night"
           }
         },
         "collection_card_3CjJUM": {
           "type": "collection_card",
           "settings": {
             "collection": "",
+            "image": "shopify://shop_images/Weekend_Luxe.png",
             "card_size": "small",
             "badge": "Classic",
-            "title": "Rings",
+            "title": "Weekend Luxe",
             "text": "Elegant bands and statement rings.",
-            "button_label": "Explore Rings",
+            "button_label": "Explore Luxe",
             "link": ""
           }
         },
         "collection_card_VPbHHc": {
           "type": "collection_card",
+          "disabled": true,
           "settings": {
             "collection": "",
             "card_size": "small",
@@ -903,24 +906,26 @@
           "type": "collection_card",
           "settings": {
             "collection": "",
+            "image": "shopify://shop_images/18K_gold_card.png",
             "card_size": "wide",
             "badge": "Gifting",
-            "title": "Meaningful Gifts",
-            "text": "Thoughtful jewellery picks for birthdays, anniversaries and special occasions.",
-            "button_label": "Shop Gifts",
-            "link": ""
+            "title": "18K",
+            "text": "Made for milestone",
+            "button_label": "Shop 18K",
+            "link": "shopify://collections/18k-gold-natural-diamond"
           }
         },
         "collection_card_NdTmtK": {
           "type": "collection_card",
           "settings": {
             "collection": "",
-            "card_size": "tall",
+            "image": "shopify://shop_images/Diamond-jewellery.png",
+            "card_size": "small",
             "badge": "Premium",
             "title": "Diamond Jewellery",
             "text": "Refined diamond pieces with timeless brilliance.",
             "button_label": "Explore Diamonds",
-            "link": ""
+            "link": "shopify://collections/diamonds"
           }
         }
       },
@@ -973,6 +978,7 @@
         "gift_card_8wdQJY": {
           "type": "gift_card",
           "settings": {
+            "image": "shopify://shop_images/under-2999.png",
             "badge": "Budget Edit",
             "title": "Under ₹2,999",
             "text": "Beautiful gift picks within budget.",
@@ -1095,104 +1101,6 @@
         "padding_top": 72,
         "padding_bottom": 72
       }
-    },
-    "17834311426819e00b": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_3e382aa_7TK8ma": {
-          "type": "ai_gen_block_3e382aa",
-          "settings": {
-            "button_label": "Fit Guide",
-            "button_background": "#3f8984",
-            "button_text_color": "#ffffff",
-            "button_border": "#3f8984",
-            "button_hover_background": "#333333",
-            "button_hover_text": "#ffffff",
-            "button_hover_border": "#333333",
-            "button_border_width": 0,
-            "button_border_radius": 14,
-            "desktop_width_percent": 100,
-            "modal_title": "Fit Guide",
-            "modal_max_width": 700,
-            "modal_border_radius": 14,
-            "modal_background": "#f6f2ec",
-            "modal_heading_color": "#D4AF37",
-            "modal_text_color": "#000000",
-            "modal_border_color": "#0000000f",
-            "guide_text": "<p>Use this section to provide detailed sizing information for your jewelry pieces.</p>",
-            "show_size_table": true,
-            "table_header_background": "#ffffff",
-            "table_header_1": "Size",
-            "table_header_2": "Diameter (mm)",
-            "table_header_3": "Circumference (mm)",
-            "table_header_4": "US Size",
-            "table_row_1_col1": "XS",
-            "table_row_1_col2": "14.9",
-            "table_row_1_col3": "46.8",
-            "table_row_1_col4": "4",
-            "table_row_2_col1": "S",
-            "table_row_2_col2": "15.7",
-            "table_row_2_col3": "49.3",
-            "table_row_2_col4": "5",
-            "table_row_3_col1": "M",
-            "table_row_3_col2": "16.5",
-            "table_row_3_col3": "51.9",
-            "table_row_3_col4": "6",
-            "table_row_4_col1": "L",
-            "table_row_4_col2": "17.3",
-            "table_row_4_col3": "54.4",
-            "table_row_4_col4": "7",
-            "table_row_5_col1": "XL",
-            "table_row_5_col2": "18.2",
-            "table_row_5_col3": "57.2",
-            "table_row_5_col4": "8",
-            "table_row_6_col1": "",
-            "table_row_6_col2": "",
-            "table_row_6_col3": "",
-            "table_row_6_col4": "",
-            "table_row_7_col1": "",
-            "table_row_7_col2": "",
-            "table_row_7_col3": "",
-            "table_row_7_col4": "",
-            "table_row_8_col1": "",
-            "table_row_8_col2": "",
-            "table_row_8_col3": "",
-            "table_row_8_col4": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_3e382aa_7TK8ma"
-      ],
-      "disabled": true,
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
     }
   },
   "order": [
@@ -1208,7 +1116,6 @@
     "reeva_image_text_banner_jn73tj",
     "reeva_bento_grid_NRqUBU",
     "reeva_gifting_section_768MUR",
-    "reeva_instagram_style_grid_LRB6z9",
-    "17834311426819e00b"
+    "reeva_instagram_style_grid_LRB6z9"
   ]
 }

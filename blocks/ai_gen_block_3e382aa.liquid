@@ -15,6 +15,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    margin-top: 10px;
+    margin-left: 5px;
     padding: 12px 24px;
     background-color: {{ block.settings.button_background }};
     color: {{ block.settings.button_text_color }};
@@ -60,7 +62,7 @@
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
+    transform: translate(-50%, -50%) scale(2.5);
     width: 90%;
     max-width: {{ block.settings.modal_max_width }}px;
     max-height: 90vh;
@@ -116,7 +118,7 @@
   }
 
   .ai-fit-guide-modal-body-{{ ai_gen_id }} {
-    padding: 32px;
+    padding: 15px;
     overflow-y: auto;
     min-height: 0;
     flex-grow: 1;
@@ -239,7 +241,12 @@
 
   <div class="ai-fit-guide-modal-overlay-{{ ai_gen_id }}"></div>
 
-  <div class="ai-fit-guide-modal-{{ ai_gen_id }}" role="dialog" aria-modal="true" aria-labelledby="ai-fit-guide-title-{{ ai_gen_id }}">
+  <div
+    class="ai-fit-guide-modal-{{ ai_gen_id }}"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ai-fit-guide-title-{{ ai_gen_id }}"
+  >
     <div class="ai-fit-guide-modal-header-{{ ai_gen_id }}">
       <h2 class="ai-fit-guide-modal-title-{{ ai_gen_id }}" id="ai-fit-guide-title-{{ ai_gen_id }}">
         {{ block.settings.modal_title }}
@@ -268,14 +275,26 @@
     <div class="ai-fit-guide-modal-body-{{ ai_gen_id }}">
       <div class="ai-fit-guide-content-{{ ai_gen_id }}">
         {% if block.settings.guide_image != blank or block.settings.guide_text != blank %}
-          {% if block.settings.guide_image != blank %}
+          {% comment %} Tag-based Fit Guide {% endcomment %}
+          {% assign fit_guide_image = '' %}
+
+          {% if product.tags contains 'fit-guide-rings' %}
+            {% assign fit_guide_image = 'https://cdn.shopify.com/s/files/1/1002/8099/2036/files/Ring_Fit_Guide.png?v=1783772807' %}
+          {% elsif product.tags contains 'fit-guide-bracelets' %}
+            {% assign fit_guide_image = 'https://cdn.shopify.com/s/files/1/1002/8099/2036/files/Bracelet_Fit_guide.png?v=1783929471' %}
+          {% elsif product.tags contains 'fit-guide-necklaces' %}
+            {% assign fit_guide_image = 'https://cdn.shopify.com/s/files/1/1002/8099/2036/files/Necklace_Fit_guide.png?v=1783772807' %}
+          {% elsif product.tags contains 'fit-guide-earrings' %}
+            {% assign fit_guide_image = 'https://cdn.shopify.com/s/files/1/1002/8099/2036/files/Earring_Fit_guide.png?v=1783772807' %}
+          {% endif %}
+
+          {% if fit_guide_image != '' %}
             <img
-              src="{{ block.settings.guide_image | image_url: width: 1200 }}"
-              alt="{{ block.settings.guide_image.alt | escape }}"
-              class="ai-fit-guide-image-{{ ai_gen_id }}"
-              loading="lazy"
-              width="{{ block.settings.guide_image.width }}"
-              height="{{ block.settings.guide_image.height }}"
+              src="{{ fit_guide_image }}"
+              alt="Fit Guide"
+              width="1200"
+              height="800"
+              style="max-width:100%; height:auto;"
             >
           {% endif %}
 
@@ -303,13 +322,13 @@
                       assign col2_key = 'table_row_' | append: i | append: '_col2'
                       assign col3_key = 'table_row_' | append: i | append: '_col3'
                       assign col4_key = 'table_row_' | append: i | append: '_col4'
-                      
+
                       assign col1 = block.settings[col1_key]
                       assign col2 = block.settings[col2_key]
                       assign col3 = block.settings[col3_key]
                       assign col4 = block.settings[col4_key]
                     %}
-                    
+
                     {% if col1 != blank or col2 != blank or col3 != blank or col4 != blank %}
                       <tr>
                         <td>{{ col1 }}</td>

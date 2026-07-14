@@ -33,6 +33,7 @@
         --divider-border-rounded: {% if settings.corner_radius == 'rounded' %}1{% else %}0{% endif %};
       {% endunless %}
       --divider-flex-basis: {{ settings.width_percent }}%;
+      
     "
   ></span>
 </div>
@@ -43,6 +44,7 @@
     display: flex;
     align-items: center;
     justify-content: var(--divider-justify-content);
+    background-color: #D4AF37;
   }
 
   .divider__line {

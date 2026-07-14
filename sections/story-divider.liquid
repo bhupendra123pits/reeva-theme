@@ -1,0 +1,87 @@
+{% schema %}
+{
+  "name": "Story Divider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "symbol",
+      "label": "Divider Symbol",
+      "default": "✦"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Divider Color",
+      "default": "#c6a15b"
+    },
+    {
+      "type": "range",
+      "id": "line_width",
+      "label": "Line Width",
+      "min": 30,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "symbol_size",
+      "label": "Symbol Size",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story Divider"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.section-{{ section.id }} {
+    padding: 32px 20px;
+}
+
+@media screen and (max-width: 749px) {
+    .section-{{ section.id }} {
+        padding: 20px 20px;
+    }
+}
+
+.section-{{ section.id }} .reeva-story-hero__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.section-{{ section.id }} .reeva-story-hero__divider::before,
+.section-{{ section.id }} .reeva-story-hero__divider::after {
+    content: "";
+    width: {{ section.settings.line_width }}px;
+    height: 1px;
+    background: {{ section.settings.color }};
+}
+
+.section-{{ section.id }} .reeva-story-hero__divider small {
+    color: {{ section.settings.color }};
+    font-size: {{ section.settings.symbol_size }}px;
+    line-height: 1;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+
+<div class="section-{{ section.id }}">
+    <div class="reeva-story-hero__divider">
+        <small>{{ section.settings.symbol }}</small>
+    </div>
+</div>

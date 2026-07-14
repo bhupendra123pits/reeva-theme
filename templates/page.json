@@ -52,7 +52,7 @@
       "settings": {
         "content_direction": "column",
         "gap": 32,
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "padding-block-start": 40,
         "padding-block-end": 80
       }
@@ -568,21 +568,33 @@
         "border_opacity": 100,
         "border_radius": 0,
         "toggle_overlay": false,
-        "overlay_color": "#2E7D78C7",
+        "overlay_color": "#2e7d78c7",
         "overlay_style": "solid",
         "gradient_direction": "to top",
-        "padding-block-start": 15,
-        "padding-block-end": 15
+        "padding-block-start": 5,
+        "padding-block-end": 5
       }
     },
     "reeva_women_ourstory_g7pBLq": {
       "type": "reeva-women-ourstory",
+      "custom_css": [],
       "name": "The Reeva Woman",
       "settings": {
         "woman_image": "shopify://shop_images/women-ourstory-page.png",
         "heading_plain": "The Reeva",
         "heading_script": "Woman",
         "body_text": "She knows her heart and trusts her instincts. A timeless blend of modern confidence and quiet elegance. She moves through the world with grace and purpose — celebrating every milestone, every quiet moment, every story worth telling. For her, jewellery is not just an adornment. It is an expression of who she is, where she has been, and the beauty she carries within. She is the Reeva Woman."
+      }
+    },
+    "story_divider_bANKwm": {
+      "type": "story-divider",
+      "custom_css": [],
+      "name": "Story Divider",
+      "settings": {
+        "symbol": "✦",
+        "color": "#c6a15b",
+        "line_width": 150,
+        "symbol_size": 23
       }
     },
     "media_with_content_GyHrBB": {
@@ -597,7 +609,7 @@
             "link": "",
             "video_loop": true,
             "video_autoplay": false,
-            "image_position": "cover",
+            "image_position": "contain",
             "video_position": "cover"
           },
           "blocks": {}
@@ -685,12 +697,12 @@
                     "alignment": "center",
                     "type_preset": "custom",
                     "font": "var(--font-body--family)",
-                    "font_size": "1rem",
+                    "font_size": "1.125rem",
                     "line_height": "loose",
                     "letter_spacing": "normal",
                     "case": "none",
-                    "wrap": "pretty",
-                    "color": "#000000",
+                    "wrap": "balance",
+                    "color": "var(--color-foreground)",
                     "background": false,
                     "background_color": "#f3f2f1",
                     "corner_radius": 0,
@@ -730,13 +742,13 @@
       },
       "name": "t:names.editorial",
       "settings": {
-        "media_position": "right",
+        "media_position": "left",
         "media_width": "medium",
         "media_height": "60svh",
-        "section_width": "full-width",
-        "extend_media": true,
-        "color_scheme": "",
-        "padding-block-start": 0,
+        "section_width": "page-width",
+        "extend_media": false,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 32,
         "padding-block-end": 0
       }
     },
@@ -955,6 +967,7 @@
     "section_nkGyTD",
     "section_wqktRa",
     "reeva_women_ourstory_g7pBLq",
+    "story_divider_bANKwm",
     "media_with_content_GyHrBB",
     "section_nKCEQq"
   ]

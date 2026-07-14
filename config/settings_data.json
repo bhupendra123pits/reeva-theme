@@ -90,16 +90,16 @@
       "scheme-1": {
         "settings": {
           "background": "#f6f2ec",
-          "foreground_heading": "#d4af37",
+          "foreground_heading": "#267870",
           "foreground": "#000000cf",
-          "primary": "#000000",
+          "primary": "#d4af37",
           "primary_hover": "#000000",
           "border": "#0000000f",
           "shadow": "#000000",
-          "primary_button_background": "#3f8984",
+          "primary_button_background": "#267870",
           "primary_button_text": "#ffffff",
           "primary_button_border": "#000000",
-          "primary_button_hover_background": "#333333",
+          "primary_button_hover_background": "#2e7d78d4",
           "primary_button_hover_text": "#ffffff",
           "primary_button_hover_border": "#000000",
           "secondary_button_background": "#3f8984",
@@ -440,7 +440,7 @@
       },
       "scheme-bb683572-b13f-435d-a393-052d20d446d7": {
         "settings": {
-          "background": "#b38600",
+          "background": "#d4af37",
           "foreground_heading": "#ffffff",
           "foreground": "#ffffff",
           "primary": "#000000cf",
