@@ -12,85 +12,13 @@
     "collection_list_Wfgh3m": {
       "type": "main-collection-list",
       "blocks": {
-        "group_4FtiAg": {
-          "type": "group",
-          "name": "t:names.header",
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 48,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "text_fRMQMR": {
-              "type": "text",
-              "name": "t:names.text",
-              "settings": {
-                "text": "<h1>Collections</h1>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-primary--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 16,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "text_fRMQMR"
-          ]
-        },
         "static-collection-card": {
           "type": "_collection-card",
-          "name": "t:names.collection_card",
           "static": true,
           "settings": {
-            "placement": "below_image",
+            "placement": "on_image",
             "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start",
+            "vertical_alignment": "center",
             "collection_card_gap": 8,
             "inherit_color_scheme": true,
             "color_scheme": "",
@@ -100,37 +28,11 @@
             "border_radius": 0
           },
           "blocks": {
-            "collection_title_7YgBPU": {
-              "type": "collection-title",
-              "name": "t:names.collection_title",
-              "settings": {
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 97,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "collection-card-image": {
               "type": "_collection-card-image",
-              "name": "t:names.collection_card_image",
               "static": true,
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "toggle_overlay": false,
                 "overlay_color": "#00000026",
                 "overlay_style": "solid",
@@ -143,35 +45,164 @@
               "blocks": {}
             }
           },
-          "block_order": [
-            "collection_title_7YgBPU"
-          ]
+          "block_order": []
         }
       },
-      "block_order": [
-        "group_4FtiAg"
-      ],
+      "disabled": true,
       "name": "Collection list",
       "settings": {
-        "layout_type": "carousel",
+        "layout_type": "grid",
         "carousel_on_mobile": false,
-        "columns": 3,
+        "columns": 4,
         "mobile_columns": "2",
-        "columns_gap": 12,
+        "columns_gap": 8,
         "bento_gap": 8,
-        "rows_gap": 24,
+        "rows_gap": 8,
         "max_collections": 4,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 12,
         "color_scheme": "",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "reeva_category_grid_EinHg8": {
+      "type": "reeva-category-grid",
+      "blocks": {
+        "category_7Ejdec": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/ring.png",
+            "icon_svg": "",
+            "title": "Rings",
+            "text": "From dainty bands to statement rings.",
+            "button_label": "Explore Rings",
+            "link": "shopify://collections/rings"
+          }
+        },
+        "category_KD6eNp": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/earings.png",
+            "icon_svg": "",
+            "title": "Earrings",
+            "text": "Elegant hoops, studs and danglers for every look.",
+            "button_label": "Explore Earrings",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "category_iNb46a": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/datenight.png",
+            "icon_svg": "",
+            "title": "Necklaces",
+            "text": "Timeless pendants and necklaces to cherish.",
+            "button_label": "Explore Necklaces",
+            "link": "shopify://collections/necklaces"
+          }
+        },
+        "category_jmeUHE": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/braclet.png",
+            "icon_svg": "",
+            "title": "Bracelets",
+            "text": "Minimal chains to charming bracelets.",
+            "button_label": "Explore Bracelets",
+            "link": "shopify://collections/bracelets-bangles"
+          }
+        },
+        "category_Bk3Mfp": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/NaturalDiamond-2.png",
+            "icon_svg": "",
+            "title": "Diamond Jewellery",
+            "text": "IGI certified diamonds for unmatched brilliance.",
+            "button_label": "Explore Diamonds",
+            "link": ""
+          }
+        },
+        "category_XJPV9T": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/pendant.png",
+            "icon_svg": "",
+            "title": "Pendants",
+            "text": "Celebrate heritage with timeless traditional pieces.",
+            "button_label": "Explore Traditional",
+            "link": "shopify://collections/pendants"
+          }
+        },
+        "category_DGDPPR": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/hero-mobil-img_a07ea3fa-2ca0-4040-bd9a-9dbac7caee4f.png",
+            "icon_svg": "",
+            "title": "Weddings",
+            "text": "Subtle, elegant and perfectly you.",
+            "button_label": "Explore Nose Pins",
+            "link": ""
+          }
+        },
+        "category_Cfa6pV": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Reeva-giftbox.png",
+            "icon_svg": "",
+            "title": "Gifting",
+            "text": "Thoughtful gifts for your special moments.",
+            "button_label": "Explore Gifts",
+            "link": ""
+          }
+        },
+        "category_LFFqa8": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Anniversary-img.png",
+            "icon_svg": "",
+            "title": "Anniversary",
+            "text": "Thoughtful gifts for your special moments.",
+            "button_label": "Explore Gifts",
+            "link": "shopify://collections/anniversary"
+          }
+        }
+      },
+      "block_order": [
+        "category_7Ejdec",
+        "category_KD6eNp",
+        "category_iNb46a",
+        "category_jmeUHE",
+        "category_Bk3Mfp",
+        "category_XJPV9T",
+        "category_DGDPPR",
+        "category_Cfa6pV",
+        "category_LFFqa8"
+      ],
+      "name": "Reeva Category Grid",
+      "settings": {
+        "kicker": "Shop by Collections",
+        "heading": "Find the piece that finds you",
+        "subheading": "Timeless designs for every style, occasion and moment.",
+        "desktop_columns": "4",
+        "main_button_label": "Explore All Collections",
+        "main_button_link": "",
+        "background_color": "#f8f2e8",
+        "card_background": "#fffaf2",
+        "heading_color": "#282828",
+        "text_color": "#555555",
+        "accent_color": "#267870",
+        "border_color": "#eadcc7",
+        "padding_top": 20,
+        "padding_bottom": 72
       }
     }
   },
   "order": [
-    "collection_list_Wfgh3m"
+    "collection_list_Wfgh3m",
+    "reeva_category_grid_EinHg8"
   ]
 }

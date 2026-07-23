@@ -161,6 +161,17 @@
                   },
                   "blocks": {}
                 },
+                "divider_star_piXNnW": {
+                  "type": "divider-star",
+                  "name": "Story Divider",
+                  "settings": {
+                    "symbol": "✦",
+                    "color": "#c6a15b",
+                    "line_width": 95,
+                    "symbol_size": 17
+                  },
+                  "blocks": {}
+                },
                 "price_tVjtKg": {
                   "type": "price",
                   "settings": {
@@ -187,6 +198,7 @@
               "block_order": [
                 "product_title_pjWC8d",
                 "custom_liquid_PqQ6G6",
+                "divider_star_piXNnW",
                 "price_tVjtKg"
               ]
             },
@@ -208,18 +220,6 @@
               "name": "t:names.custom_liquid",
               "settings": {
                 "custom_liquid": "<p class=\"reeva-promo-line\">\n  🏷️ Get 5% off on prepaid orders • <span class=\"reeva-promo-highlight\">Free insured shipping</span>\n</p>"
-              },
-              "blocks": {}
-            },
-            "divider_76T3nq": {
-              "type": "_divider",
-              "name": "t:names.divider",
-              "settings": {
-                "thickness": 1,
-                "corner_radius": "square",
-                "width_percent": 5,
-                "padding-block-start": 0,
-                "padding-block-end": 0
               },
               "blocks": {}
             },
@@ -273,8 +273,8 @@
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
-                "stacking": true,
-                "show_pickup_availability": false,
+                "stacking": false,
+                "show_pickup_availability": true,
                 "gift_card_form": true,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -292,7 +292,7 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button"
+                    "style_class": "button-secondary"
                   },
                   "blocks": {}
                 },
@@ -423,9 +423,9 @@
                       "type": "product-title",
                       "name": "t:names.product_title",
                       "settings": {
-                        "width": "fit-content",
+                        "width": "100%",
                         "max_width": "normal",
-                        "alignment": "left",
+                        "alignment": "center",
                         "type_preset": "paragraph",
                         "font": "var(--font-body--family)",
                         "font_size": "1rem",
@@ -453,7 +453,7 @@
                         "show_tax_info": false,
                         "type_preset": "h6",
                         "width": "100%",
-                        "alignment": "left",
+                        "alignment": "center",
                         "font": "var(--font-body--family)",
                         "font_size": "1rem",
                         "line_height": "normal",
@@ -485,7 +485,6 @@
             "group_icgrde",
             "review_rDAdPB",
             "custom_liquid_xjCWTU",
-            "divider_76T3nq",
             "product_description_Gq6qQb",
             "variant_picker_R3rGDr",
             "custom_liquid_7qW9c9",
@@ -681,9 +680,9 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
-                "width": "fit-content",
+                "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "center",
                 "type_preset": "paragraph",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
@@ -711,7 +710,7 @@
                 "show_tax_info": false,
                 "type_preset": "h6",
                 "width": "100%",
-                "alignment": "left",
+                "alignment": "center",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",

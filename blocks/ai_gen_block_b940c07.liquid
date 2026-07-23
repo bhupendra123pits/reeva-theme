@@ -1,0 +1,512 @@
+{% doc %}
+  @prompt
+    Make the divider section richer
+    Instead of just the gold line + diamond, consider flanking it with small decorative motifs — tiny leaf sprigs, dot clusters, or the Reeva logo mark (if you have one). This elevates it from a generic separator to a branded element.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-decorative-divider-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    padding: {{ block.settings.spacing_top }}px 0 {{ block.settings.spacing_bottom }}px;
+    margin: 0 auto;
+  }
+
+  .ai-decorative-divider__container-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: {{ block.settings.element_spacing }}px;
+    width: 100%;
+  }
+
+  .ai-decorative-divider__line-{{ ai_gen_id }} {
+    flex-grow: 1;
+    height: {{ block.settings.line_thickness }}px;
+    background: {{ block.settings.line_color }};
+    {% if block.settings.line_style == 'gradient' %}
+      background: linear-gradient(
+        to right,
+        transparent,
+        {{ block.settings.line_color }} 20%,
+        {{ block.settings.line_color }} 80%,
+        transparent
+      );
+    {% endif %}
+  }
+
+  .ai-decorative-divider__line-left-{{ ai_gen_id }} {
+    max-width: {{ block.settings.line_max_width }}%;
+  }
+
+  .ai-decorative-divider__line-right-{{ ai_gen_id }} {
+    max-width: {{ block.settings.line_max_width }}%;
+  }
+
+  .ai-decorative-divider__motif-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.motif_spacing }}px;
+    color: {{ block.settings.motif_color }};
+  }
+
+  .ai-decorative-divider__icon-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-decorative-divider__icon-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .ai-decorative-divider__center-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.center_icon_size }}px;
+    height: {{ block.settings.center_icon_size }}px;
+  }
+
+  .ai-decorative-divider__center-icon-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .ai-decorative-divider__text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.text_size }}px;
+    font-weight: {{ block.settings.text_weight }};
+    color: {{ block.settings.motif_color }};
+    text-transform: {{ block.settings.text_transform }};
+    letter-spacing: {{ block.settings.letter_spacing }}px;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-decorative-divider-{{ ai_gen_id }} {
+      padding: {{ block.settings.spacing_top | times: 0.7 }}px 0 {{ block.settings.spacing_bottom | times: 0.7 }}px;
+    }
+
+    .ai-decorative-divider__container-{{ ai_gen_id }} {
+      gap: {{ block.settings.element_spacing | times: 0.7 }}px;
+    }
+
+    .ai-decorative-divider__icon-{{ ai_gen_id }} {
+      width: {{ block.settings.icon_size | times: 0.8 }}px;
+      height: {{ block.settings.icon_size | times: 0.8 }}px;
+    }
+
+    .ai-decorative-divider__center-icon-{{ ai_gen_id }} {
+      width: {{ block.settings.center_icon_size | times: 0.8 }}px;
+      height: {{ block.settings.center_icon_size | times: 0.8 }}px;
+    }
+
+    .ai-decorative-divider__text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.text_size | times: 0.85 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-decorative-divider-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-decorative-divider__container-{{ ai_gen_id }}">
+    <div class="ai-decorative-divider__line-{{ ai_gen_id }} ai-decorative-divider__line-left-{{ ai_gen_id }}"></div>
+
+    <div class="ai-decorative-divider__motif-{{ ai_gen_id }}">
+      {% if block.settings.show_left_motif %}
+        <div class="ai-decorative-divider__icon-{{ ai_gen_id }}">
+          {% if block.settings.left_motif == 'leaf' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7 8 17 8 17 8Z"/>
+            </svg>
+          {% elsif block.settings.left_motif == 'dots' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="4" cy="12" r="2"/>
+              <circle cx="12" cy="12" r="2"/>
+              <circle cx="20" cy="12" r="2"/>
+            </svg>
+          {% elsif block.settings.left_motif == 'flourish' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C12 2 8 6 8 12C8 18 12 22 12 22M12 2C12 2 16 6 16 12C16 18 12 22 12 22M2 12C2 12 6 8 12 8C18 8 22 12 22 12M2 12C2 12 6 16 12 16C18 16 22 12 22 12" stroke="currentColor" fill="none" stroke-width="1.5"/>
+            </svg>
+          {% elsif block.settings.left_motif == 'star' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L14.09 8.26L20 9.27L15.82 13.14L16.91 19.02L12 15.77L7.09 19.02L8.18 13.14L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.center_element == 'diamond' %}
+        <div class="ai-decorative-divider__center-icon-{{ ai_gen_id }}">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 9L12 22L22 9L12 2Z"/>
+          </svg>
+        </div>
+      {% elsif block.settings.center_element == 'circle' %}
+        <div class="ai-decorative-divider__center-icon-{{ ai_gen_id }}">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+      {% elsif block.settings.center_element == 'ornament' %}
+        <div class="ai-decorative-divider__center-icon-{{ ai_gen_id }}">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+          </svg>
+        </div>
+      {% elsif block.settings.center_element == 'text' %}
+        <div class="ai-decorative-divider__text-{{ ai_gen_id }}">
+          {{ block.settings.center_text }}
+        </div>
+      {% elsif block.settings.center_element == 'logo' and block.settings.logo_image %}
+        <img
+          src="{{ block.settings.logo_image | image_url: width: block.settings.center_icon_size | times: 2 }}"
+          alt="{{ shop.name }}"
+          width="{{ block.settings.center_icon_size }}"
+          height="{{ block.settings.center_icon_size }}"
+          loading="lazy"
+          style="width: {{ block.settings.center_icon_size }}px; height: auto;"
+        >
+      {% endif %}
+
+      {% if block.settings.show_right_motif %}
+        <div class="ai-decorative-divider__icon-{{ ai_gen_id }}">
+          {% if block.settings.right_motif == 'leaf' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="transform: scaleX(-1);">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7 8 17 8 17 8Z"/>
+            </svg>
+          {% elsif block.settings.right_motif == 'dots' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="4" cy="12" r="2"/>
+              <circle cx="12" cy="12" r="2"/>
+              <circle cx="20" cy="12" r="2"/>
+            </svg>
+          {% elsif block.settings.right_motif == 'flourish' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C12 2 8 6 8 12C8 18 12 22 12 22M12 2C12 2 16 6 16 12C16 18 12 22 12 22M2 12C2 12 6 8 12 8C18 8 22 12 22 12M2 12C2 12 6 16 12 16C18 16 22 12 22 12" stroke="currentColor" fill="none" stroke-width="1.5"/>
+            </svg>
+          {% elsif block.settings.right_motif == 'star' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L14.09 8.26L20 9.27L15.82 13.14L16.91 19.02L12 15.77L7.09 19.02L8.18 13.14L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="ai-decorative-divider__line-{{ ai_gen_id }} ai-decorative-divider__line-right-{{ ai_gen_id }}"></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Decorative divider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "spacing_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "spacing_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "element_spacing",
+      "label": "Element spacing",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Line"
+    },
+    {
+      "type": "select",
+      "id": "line_style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient fade"
+        }
+      ],
+      "default": "gradient"
+    },
+    {
+      "type": "range",
+      "id": "line_thickness",
+      "label": "Thickness",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "line_max_width",
+      "label": "Maximum width",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Color",
+      "default": "#d4af37"
+    },
+    {
+      "type": "header",
+      "content": "Center element"
+    },
+    {
+      "type": "select",
+      "id": "center_element",
+      "label": "Type",
+      "options": [
+        {
+          "value": "diamond",
+          "label": "Diamond"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "ornament",
+          "label": "Ornament"
+        },
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "logo",
+          "label": "Logo image"
+        }
+      ],
+      "default": "diamond"
+    },
+    {
+      "type": "range",
+      "id": "center_icon_size",
+      "label": "Icon size",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "center_text",
+      "label": "Text",
+      "default": "REEVA"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "text_weight",
+      "label": "Text weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "text_transform",
+      "label": "Text case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo image"
+    },
+    {
+      "type": "header",
+      "content": "Side motifs"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_left_motif",
+      "label": "Show left motif",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "left_motif",
+      "label": "Left motif",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "flourish",
+          "label": "Flourish"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_right_motif",
+      "label": "Show right motif",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "right_motif",
+      "label": "Right motif",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "flourish",
+          "label": "Flourish"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Motif size",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "motif_spacing",
+      "label": "Motif spacing",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "motif_color",
+      "label": "Motif color",
+      "default": "#d4af37"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Decorative divider"
+    }
+  ]
+}
+{% endschema %}

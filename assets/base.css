@@ -884,7 +884,7 @@ h6,
 a {
   --button-color: var(--color, var(--color-primary));
 
-  color: var(--button-color);
+  color:#4A3F35;
   text-decoration-color: transparent;
   text-decoration-thickness: 0.075em;
   text-underline-offset: 0.125em;
@@ -1445,13 +1445,13 @@ button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
 shopify-accelerated-checkout,
 shopify-accelerated-checkout-cart {
   --shopify-accelerated-checkout-button-border-radius: var(--style-border-radius-buttons-primary);
-  --shopify-accelerated-checkout-button-block-size: var(--height-buy-buttons);
+  --shopify-accelerated-checkout-button-block-size: calc(var(--padding-sm) * 2 + var(--icon-size-sm));
 }
 
 .product-form-buttons:has(.add-to-cart-button.button-secondary)
   :is(shopify-accelerated-checkout, shopify-accelerated-checkout-cart) {
   --shopify-accelerated-checkout-button-border-radius: var(--style-border-radius-buttons-secondary);
-  --shopify-accelerated-checkout-button-block-size: var(--height-buy-buttons);
+  --shopify-accelerated-checkout-button-block-size: calc(var(--padding-sm) * 2 + var(--icon-size-sm));
 }
 
 /* Collapsible row */
@@ -4441,6 +4441,14 @@ product-recommendations:has([data-has-recommendations='false']) {
     display: block !important;
   }
 }
+/* Smaller option labels inside filter accordions */
+.facets details label,
+.facets details .facet-checkbox,
+.facets details li {
+  font-size: 0.92rem;   /* ~13px — adjust to taste */
+  line-height: 1.6;
+}
+
 
 
 

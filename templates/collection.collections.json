@@ -98,6 +98,94 @@
         "padding-block-end": 48
       }
     },
+    "blocks_PjHiG4": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_b940c07_Ux9jxx": {
+          "type": "ai_gen_block_b940c07",
+          "settings": {
+            "desktop_width_percent": 100,
+            "spacing_top": 0,
+            "spacing_bottom": 0,
+            "element_spacing": 25,
+            "line_style": "solid",
+            "line_thickness": 1,
+            "line_max_width": 50,
+            "line_color": "#4d8e8a",
+            "center_element": "text",
+            "center_icon_size": 50,
+            "center_text": "Crafted in gold & silver",
+            "text_size": 16,
+            "text_weight": "500",
+            "text_transform": "none",
+            "letter_spacing": 2,
+            "show_left_motif": true,
+            "left_motif": "leaf",
+            "show_right_motif": true,
+            "right_motif": "leaf",
+            "icon_size": 40,
+            "motif_spacing": 15,
+            "motif_color": "#d4af37"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_b940c07_Ux9jxx"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 47,
+        "section_width": "full-width",
+        "section_height": "custom",
+        "section_height_custom": 0,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "story_divider_gEDRFw": {
+      "type": "story-divider",
+      "blocks": {
+        "divider_block_QGa78K": {
+          "type": "divider_block",
+          "settings": {
+            "symbol": "✦",
+            "color": "#c6a15b",
+            "line_width": 150,
+            "symbol_size": 40
+          }
+        }
+      },
+      "block_order": [
+        "divider_block_QGa78K"
+      ],
+      "custom_css": [],
+      "name": "Story Divider Section",
+      "settings": {
+        "symbol": "✦",
+        "color": "#d4af37",
+        "line_width": 150,
+        "symbol_size": 12
+      }
+    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -162,8 +250,8 @@
               "settings": {
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "custom",
+                "alignment": "center",
+                "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
@@ -189,7 +277,7 @@
                 "show_tax_info": false,
                 "type_preset": "h6",
                 "width": "100%",
-                "alignment": "left",
+                "alignment": "center",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
@@ -271,6 +359,8 @@
   },
   "order": [
     "section",
+    "blocks_PjHiG4",
+    "story_divider_gEDRFw",
     "main"
   ]
 }
