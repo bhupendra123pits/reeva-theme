@@ -27,9 +27,7 @@
     },
     "reeva_trust_bar_fKCBeJ": {
       "type": "reeva-trust-bar",
-      "custom_css": [
-        "{}"
-      ],
+      "custom_css": [],
       "name": "Reeva Trust Bar",
       "settings": {}
     },
@@ -863,6 +861,7 @@
         "image_card_3qhUGr": {
           "type": "image_card",
           "settings": {
+            "image": "shopify://shop_images/Anniversary-Braclets.png",
             "card_size": "small",
             "icon_svg": "",
             "title": "Golden details",
@@ -873,6 +872,7 @@
         "image_card_UxgYC6": {
           "type": "image_card",
           "settings": {
+            "image": "shopify://shop_images/Anniversary-img.png",
             "card_size": "small",
             "icon_svg": "",
             "title": "Gift ready",

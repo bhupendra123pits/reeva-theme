@@ -111,7 +111,7 @@
             "line_style": "solid",
             "line_thickness": 1,
             "line_max_width": 50,
-            "line_color": "#4D8E8A",
+            "line_color": "#4d8e8a",
             "center_element": "text",
             "center_icon_size": 50,
             "center_text": "Crafted in gold & silver",
@@ -125,7 +125,7 @@
             "right_motif": "leaf",
             "icon_size": 40,
             "motif_spacing": 15,
-            "motif_color": "#D4AF37"
+            "motif_color": "#d4af37"
           },
           "blocks": {}
         }
@@ -181,7 +181,7 @@
       "name": "Story Divider Section",
       "settings": {
         "symbol": "✦",
-        "color": "#D4AF37",
+        "color": "#d4af37",
         "line_width": 150,
         "symbol_size": 12
       }
