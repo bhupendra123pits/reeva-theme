@@ -191,6 +191,11 @@
   assign max_products_tablet = 3
   assign min_collections = 1
 
+   if column_count <= 1
+    assign max_products = 5
+    assign max_products_tablet = 4
+  endif
+
   if menu_content_type == 'featured_products'
     # desktop breakpoint
     assign temp_column_count = column_count | plus: min_products

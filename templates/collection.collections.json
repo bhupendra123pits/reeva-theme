@@ -320,10 +320,10 @@
         "padding-block-end": 48
       }
     },
-    "blocks_PjHiG4": {
+    "blocks_FyLkH9": {
       "type": "_blocks",
       "blocks": {
-        "ai_gen_block_b940c07_Ux9jxx": {
+        "ai_gen_block_b940c07_Vxx9RR": {
           "type": "ai_gen_block_b940c07",
           "settings": {
             "desktop_width_percent": 100,
@@ -353,7 +353,7 @@
         }
       },
       "block_order": [
-        "ai_gen_block_b940c07_Ux9jxx"
+        "ai_gen_block_b940c07_Vxx9RR"
       ],
       "settings": {
         "content_direction": "column",
@@ -582,7 +582,7 @@
   "order": [
     "slideshow_a77CLA",
     "section",
-    "blocks_PjHiG4",
+    "blocks_FyLkH9",
     "story_divider_gEDRFw",
     "main"
   ]

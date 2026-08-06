@@ -93,7 +93,7 @@
         >
           {{ product.title | escape }}
         </p>
-        <div
+        {% comment %} <div
           class="sticky-add-to-cart__variant"
           data-testid="sticky-variant-title"
           {% if product.has_only_default_variant %}
@@ -106,7 +106,7 @@
             {% endif %}
             {{ variant_title }}
           {% endunless %}
-        </div>
+        </div> {% endcomment %}
       </div>
 
       <div
@@ -269,14 +269,15 @@
     white-space: nowrap;
   }
 
-  .sticky-add-to-cart__variant {
+  /* .sticky-add-to-cart__variant {
     color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
     font-size: var(--font-paragraph-small--size);
     margin-top: var(--margin-3xs);
-  }
+  } */
 
   .sticky-add-to-cart__price {
     font-weight: var(--font-weight-semibold);
+    font-size:small;
   }
 
   .sticky-add-to-cart__button {
@@ -352,12 +353,12 @@
       display: block;
     }
 
-    .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__variant {
+    /* .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__variant {
       display: block;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
+    } */
   }
 {% endstylesheet %}
 

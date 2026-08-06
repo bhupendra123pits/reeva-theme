@@ -851,6 +851,7 @@
         "image_card_Yz7RGA": {
           "type": "image_card",
           "settings": {
+            "image": "shopify://shop_images/everyday-sparkle.png",
             "card_size": "large",
             "icon_svg": "",
             "title": "Everyday sparkle",
@@ -883,6 +884,7 @@
         "image_card_TJLrNq": {
           "type": "image_card",
           "settings": {
+            "image": "shopify://shop_images/occasion-glow.png",
             "card_size": "wide",
             "icon_svg": "",
             "title": "Occasion glow",
@@ -893,6 +895,7 @@
         "image_card_kQaLRH": {
           "type": "image_card",
           "settings": {
+            "image": "shopify://shop_images/diamond-shine_23fa28d5-5cf0-4a39-96fe-8e750f34c971.png",
             "card_size": "tall",
             "icon_svg": "",
             "title": "Diamond shine",
