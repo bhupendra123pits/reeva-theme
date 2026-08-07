@@ -706,7 +706,7 @@
             "title": "Weekend Luxe",
             "text": "Elegant bands and statement rings.",
             "button_label": "Explore Luxe",
-            "link": ""
+            "link": "shopify://collections/weekend-luxe"
           }
         },
         "collection_card_VPbHHc": {
@@ -852,7 +852,7 @@
           "type": "image_card",
           "settings": {
             "image": "shopify://shop_images/everyday-sparkle.png",
-            "card_size": "large",
+            "card_size": "small",
             "icon_svg": "",
             "title": "Everyday sparkle",
             "text": "Minimal pieces styled for daily elegance.",
@@ -862,7 +862,7 @@
         "image_card_3qhUGr": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/Anniversary-Braclets.png",
+            "image": "shopify://shop_images/ChatGPT_Image_Aug_6_2026_02_52_20_PM.png",
             "card_size": "small",
             "icon_svg": "",
             "title": "Golden details",
@@ -883,6 +883,7 @@
         },
         "image_card_TJLrNq": {
           "type": "image_card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/occasion-glow.png",
             "card_size": "wide",
@@ -894,6 +895,7 @@
         },
         "image_card_kQaLRH": {
           "type": "image_card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/diamond-shine_23fa28d5-5cf0-4a39-96fe-8e750f34c971.png",
             "card_size": "tall",

@@ -15,6 +15,7 @@
   @param {string} [slideshow_gutters] - the gutter positions to render. Set width with CSS variables --gutter-slide-width
   @param {number} [slide_count] - the total number of slides
   @param {string} [slide_size] - the height of the slides
+  @param {number} [custom_slide_height] - the height (in rem) to use when slide_size is 'custom'
   @param {string} [slide_position] - the vertical position of the slides, defaults to 'top'
   @param {boolean} [show_arrows] - whether the slideshow will render a slideshow-arrows component
   @param {string} [slideshow_arrows] - a custom slideshow-arrows component to render instead of the default
@@ -48,6 +49,10 @@
     when 'large'
       assign slide_min_height = slide_min_height | replace: 'auto', '25rem'
       assign slide_min_height_desktop = slide_min_height_desktop | replace: 'auto', '45rem'
+    when 'custom'
+      assign custom_height_value = custom_slide_height | append: 'rem'
+      assign slide_min_height = slide_min_height | replace: 'auto', custom_height_value
+      assign slide_min_height_desktop = slide_min_height_desktop | replace: 'auto', custom_height_value
   endcase
 
   case slide_position

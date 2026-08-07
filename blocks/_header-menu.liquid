@@ -634,12 +634,19 @@
       grid-template-columns: repeat(var(--menu-content-columns-desktop), minmax(0, 1fr));
     }
   }
-
   .mega-menu__content-list--products [ref='priceContainer'] {
     display: none;
   }
-
   .mega-menu__content-list--products .resource-card__title {
+    font-size: var(--font-size--xs);
+    text-align: center;
+  }
+
+   .menu-drawer__featured-content-list-item--product [ref='priceContainer'] {
+    display: none;
+  }
+
+  .menu-drawer__featured-content-list-item--product .resource-card__title {
     font-size: var(--font-size--xs);
     text-align: center;
   }

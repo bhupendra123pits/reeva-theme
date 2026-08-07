@@ -77,7 +77,8 @@
     autoplay_speed: section.settings.autoplay_speed,
     slides: slides,
     slide_count: section.blocks.size,
-    slide_size: section.settings.slide_height
+    slide_size: section.settings.slide_height,
+    custom_slide_height: section.settings.custom_slide_height
   %}
 </div>
 
@@ -263,10 +264,25 @@
         {
           "value": "large",
           "label": "t:options.large"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
         }
       ],
       "default": "medium",
       "label": "t:settings.media_height"
+    },
+    {
+      "type": "range",
+      "id": "custom_slide_height",
+      "label": "Custom height",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "rem",
+      "default": 12,
+      "visible_if": "{{ section.settings.slide_height == 'custom' }}"
     },
     {
       "type": "select",
