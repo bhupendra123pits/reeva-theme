@@ -64,6 +64,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
   class="slideshow-section spacing-style section {{ section_width_class }} color-{{ section.settings.color_scheme }} disable-section-top-offset"
+  style="--mobile-slide-height: {{ section.settings.mobile_slide_height }}rem;"
   style="{% render 'spacing-padding', settings: section.settings %}; --slideshow-gap: {{ section.settings.slideshow_gap }}px;{% if rounded_slide_corners %} --corner-radius: {{ section.settings.corner_radius }}px;{% endif %}"
 >
   <h2 class="visually-hidden">{{ 'accessibility.slideshow' | t }}</h2>
@@ -168,6 +169,13 @@
       }
     }
   }
+  @media screen and (max-width: 749px) {
+  .slideshow-section slideshow-component,
+  .slideshow-section slideshow-slides,
+  .slideshow-section slideshow-slide {
+    height: var(--mobile-slide-height);
+  }
+}
 {% endstylesheet %}
 
 {% schema %}
@@ -284,6 +292,16 @@
       "default": 12,
       "visible_if": "{{ section.settings.slide_height == 'custom' }}"
     },
+    {
+  "type": "range",
+  "id": "mobile_slide_height",
+  "label": "Mobile Custom Height",
+  "min": 5,
+  "max": 40,
+  "step": 1,
+  "unit": "rem",
+  "default": 12
+},
     {
       "type": "select",
       "id": "content_position",

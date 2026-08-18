@@ -11,6 +11,8 @@
       assign preview_image = block_settings.video_1.preview_image
     endif
 
+    assign mobile_image = block_settings.mobile_image
+
     assign rounded_image_corners = false
     if block_settings.inherit_color_scheme == true or block_settings.inherit_color_scheme == false and section.settings.color_scheme.settings.background.rgb == block_settings.color_scheme.settings.background.rgb
       assign rounded_image_corners = true
@@ -58,11 +60,28 @@
       -%}
 
       {%- if block_settings.media_type_1 == 'image' -%}
-        {{
-          block_settings.image_1
-          | image_url: width: 3840
-          | image_tag: height: height, sizes: sizes, widths: widths, class: 'slide__image', loading: loading, fetchpriority: fetchpriority
-        }}
+        {%- if mobile_image != blank -%}
+          {%- liquid
+            assign mobile_height = mobile_image.width | divided_by: mobile_image.aspect_ratio | round
+            assign mobile_widths = '375, 550, 750, 1100, 1600'
+          -%}
+          {{
+            block_settings.image_1
+            | image_url: width: 3840
+            | image_tag: height: height, sizes: sizes, widths: widths, class: 'slide__image slide__image--desktop-only', loading: loading, fetchpriority: fetchpriority
+          }}
+          {{
+            mobile_image
+            | image_url: width: 1600
+            | image_tag: height: mobile_height, sizes: media_width_mobile, widths: mobile_widths, class: 'slide__image slide__image--mobile-only', loading: loading, fetchpriority: fetchpriority
+          }}
+        {%- else -%}
+          {{
+            block_settings.image_1
+            | image_url: width: 3840
+            | image_tag: height: height, sizes: sizes, widths: widths, class: 'slide__image', loading: loading, fetchpriority: fetchpriority
+          }}
+        {%- endif -%}
       {%- else -%}
         {%- if block_settings.video_1.preview_image -%}
 
@@ -141,7 +160,6 @@
       animation: none;
     }
   }
-
   .slide__content > * {
     margin: auto;
   }
@@ -170,6 +188,20 @@
 
   .slide__image-container > .slide__video-poster {
     position: absolute;
+  }
+
+  .slide__image--mobile-only {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .slide__image--desktop-only {
+      display: none;
+    }
+
+    .slide__image--mobile-only {
+      display: block;
+    }
   }
 
   /*
@@ -243,6 +275,12 @@
       "label": "t:settings.image",
       "visible_if": "{{ block.settings.media_type_1 == 'image' }}"
     },
+    {
+  "type": "image_picker",
+  "id": "mobile_image",
+  "label": "Mobile Image",
+  "visible_if": "{{ block.settings.media_type_1 == 'image' }}"
+},
     {
       "type": "video",
       "id": "video_1",
