@@ -43,7 +43,7 @@
 .{{ container_class }} .reeva-story-hero__divider small {
     color: {{ section.settings.color | default: block.settings.color }};
     font-size: {{ section.settings.symbol_size | default: block.settings.symbol_size }}px;
-    line-height: 1;
+    line-height: 0.5;
     font-weight: 400;
     display: flex;
     align-items: center;
@@ -74,7 +74,7 @@
       "id": "line_width",
       "label": "Line Width",
       "min": 30,
-      "max": 150,
+      "max": 350,
       "step": 5,
       "unit": "px",
       "default": 60
@@ -112,7 +112,7 @@
           "id": "line_width",
           "label": "Line Width",
           "min": 30,
-          "max": 150,
+          "max": 350,
           "step": 5,
           "unit": "px",
           "default": 60

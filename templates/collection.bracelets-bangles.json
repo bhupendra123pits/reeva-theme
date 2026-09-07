@@ -17,7 +17,7 @@
           "settings": {
             "media_type_1": "image",
             "image_1": "shopify://shop_images/bracelet_collection_web.webp",
-            "mobile_image": "shopify://shop_images/ring-herobanner.png",
+            "mobile_image": "shopify://shop_images/braclet-heroimg-1.png",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -51,7 +51,7 @@
         "slideshow_gap": 18,
         "corner_radius": 20,
         "slide_height": "custom",
-        "custom_slide_height": 15,
+        "custom_slide_height": 20,
         "mobile_slide_height": 10,
         "content_position": "on-media",
         "color_scheme": "",
@@ -75,7 +75,7 @@
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
-            "type_preset": "h2",
+            "type_preset": "h3",
             "font": "var(--font-primary--family)",
             "font_size": "",
             "line_height": "normal",
@@ -149,70 +149,7 @@
         "overlay_color": "#00000026",
         "overlay_style": "solid",
         "gradient_direction": "to top",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
-    },
-    "blocks_FyLkH9": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_b940c07_Vxx9RR": {
-          "type": "ai_gen_block_b940c07",
-          "settings": {
-            "desktop_width_percent": 100,
-            "spacing_top": 0,
-            "spacing_bottom": 0,
-            "element_spacing": 25,
-            "line_style": "solid",
-            "line_thickness": 1,
-            "line_max_width": 50,
-            "line_color": "#4d8e8a",
-            "center_element": "text",
-            "center_icon_size": 50,
-            "center_text": "Crafted in gold & silver",
-            "text_size": 16,
-            "text_weight": "500",
-            "text_transform": "none",
-            "letter_spacing": 2,
-            "show_left_motif": true,
-            "left_motif": "leaf",
-            "show_right_motif": true,
-            "right_motif": "leaf",
-            "icon_size": 40,
-            "motif_spacing": 15,
-            "motif_color": "#d4af37"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_b940c07_Vxx9RR"
-      ],
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 47,
-        "section_width": "full-width",
-        "section_height": "custom",
-        "section_height_custom": 0,
-        "color_scheme": "",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 0,
+        "padding-block-start": 10,
         "padding-block-end": 0
       }
     },
@@ -237,8 +174,8 @@
       "settings": {
         "symbol": "✦",
         "color": "#d4af37",
-        "line_width": 150,
-        "symbol_size": 12
+        "line_width": 300,
+        "symbol_size": 15
       }
     },
     "main": {
@@ -287,7 +224,7 @@
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -415,7 +352,6 @@
   "order": [
     "slideshow_MDCnd7",
     "section",
-    "blocks_FyLkH9",
     "story_divider_gEDRFw",
     "main"
   ]

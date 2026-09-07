@@ -16,7 +16,7 @@
           "type": "_slide",
           "settings": {
             "media_type_1": "image",
-            "image_1": "shopify://shop_images/necklace-heroimg-2.png",
+            "image_1": "shopify://shop_images/necklace-heroimg-1.jpg",
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -50,7 +50,7 @@
         "slideshow_gap": 18,
         "corner_radius": 20,
         "slide_height": "custom",
-        "custom_slide_height": 15,
+        "custom_slide_height": 24,
         "mobile_slide_height": 10,
         "content_position": "on-media",
         "color_scheme": "",
@@ -286,7 +286,7 @@
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,

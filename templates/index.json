@@ -40,7 +40,7 @@
         "subheading": "Discover the latest jewellery pieces crafted for everyday elegance and special moments.",
         "button_label": "Shop Fresh Picks",
         "button_url": "shopify://collections/fresh-picks",
-        "background_image": "shopify://shop_images/new_arrivals.png",
+        "background_image": "shopify://shop_images/new_arrivals.webp",
         "background_color": "#f9f3ea",
         "overlay_color": "#f7ead6",
         "overlay_opacity": 25,
@@ -418,7 +418,7 @@
         "category_ewA6gy": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_May_26_2026_05_15_06_PM_1.png",
+            "image": "shopify://shop_images/ring.webp",
             "icon_svg": "",
             "title": "Rings",
             "text": "From dainty bands to statement rings.",
@@ -429,7 +429,7 @@
         "category_Rxak8c": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/earings.png",
+            "image": "shopify://shop_images/drop-hoops-earring_6392ed00-f8dd-4204-8ffa-d4144ae63639.webp",
             "icon_svg": "",
             "title": "Earrings",
             "text": "Elegant hoops, studs and danglers for every look.",
@@ -440,7 +440,7 @@
         "category_t34mM6": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/necklace_3be309cf-7e55-4408-8261-f56a0e765aca.png",
+            "image": "shopify://shop_images/necklace.webp",
             "icon_svg": "",
             "title": "Necklaces",
             "text": "Timeless pendants and necklaces to cherish.",
@@ -451,7 +451,7 @@
         "category_pUbnPq": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/braclet.png",
+            "image": "shopify://shop_images/braclet.webp",
             "icon_svg": "",
             "title": "Bracelets",
             "text": "Minimal chains to charming bracelets.",
@@ -542,7 +542,7 @@
         "occasion_Ez3KJk": {
           "type": "occasion",
           "settings": {
-            "image": "shopify://shop_images/Fresh_Picks.png",
+            "image": "shopify://shop_images/fresh-picks.webp",
             "large_card": true,
             "badge": "fresh  picks",
             "title": "Everyday Elegance",
@@ -554,7 +554,7 @@
         "occasion_hTMTFH": {
           "type": "occasion",
           "settings": {
-            "image": "shopify://shop_images/In_Vogue.png",
+            "image": "shopify://shop_images/invogue.webp",
             "large_card": false,
             "badge": "in vogue",
             "title": "Workwear Jewellery",
@@ -566,7 +566,7 @@
         "occasion_9i8zwD": {
           "type": "occasion",
           "settings": {
-            "image": "shopify://shop_images/Weeding_and_Party.png",
+            "image": "shopify://shop_images/weedingparty.webp",
             "large_card": true,
             "badge": "Celebration",
             "title": "Wedding & Party",
@@ -578,7 +578,7 @@
         "occasion_rqaDEi": {
           "type": "occasion",
           "settings": {
-            "image": "shopify://shop_images/Festive_Sparkel.png",
+            "image": "shopify://shop_images/festive-sparkel.webp",
             "large_card": false,
             "badge": "Festive sparkle",
             "title": "Festive Glow",
@@ -687,7 +687,7 @@
           "type": "collection_card",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Date_Night.png",
+            "image": "shopify://shop_images/date-night.webp",
             "card_size": "large",
             "badge": "Everyday",
             "title": "Date Night Jewellery",
@@ -700,7 +700,7 @@
           "type": "collection_card",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Weekend_Luxe.png",
+            "image": "shopify://shop_images/weekend-luxe.webp",
             "card_size": "small",
             "badge": "Classic",
             "title": "Weekend Luxe",
@@ -726,7 +726,7 @@
           "type": "collection_card",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/18K_gold_card.png",
+            "image": "shopify://shop_images/18K-gifting.png",
             "card_size": "wide",
             "badge": "Gifting",
             "title": "18K",
@@ -739,7 +739,7 @@
           "type": "collection_card",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Diamond-jewellery.png",
+            "image": "shopify://shop_images/diamond-jewellery.webp",
             "card_size": "small",
             "badge": "Premium",
             "title": "Diamond Jewellery",
@@ -778,7 +778,7 @@
         "gift_card_CkGdz8": {
           "type": "gift_card",
           "settings": {
-            "image": "shopify://shop_images/Gift-forher.png",
+            "image": "shopify://shop_images/gift-forher.webp",
             "badge": "For Her",
             "title": "Gifts for Her",
             "text": "Elegant pieces for someone special.",
@@ -788,7 +788,7 @@
         "gift_card_HKfcQU": {
           "type": "gift_card",
           "settings": {
-            "image": "shopify://shop_images/Anniversary-Gift_edf5c668-e913-4d56-9f15-70c81c9e6c32.png",
+            "image": "shopify://shop_images/anniversary-gift.webp",
             "badge": "Anniversary",
             "title": "Anniversary Gifts",
             "text": "Timeless jewellery for meaningful milestones.",
@@ -798,7 +798,7 @@
         "gift_card_8wdQJY": {
           "type": "gift_card",
           "settings": {
-            "image": "shopify://shop_images/under-2999.png",
+            "image": "shopify://shop_images/under-2999.webp",
             "badge": "Budget Edit",
             "title": "Under ₹2,999",
             "text": "Beautiful gift picks within budget.",
@@ -808,7 +808,7 @@
         "gift_card_KQhaAm": {
           "type": "gift_card",
           "settings": {
-            "image": "shopify://shop_images/Diamond-gifts.png",
+            "image": "shopify://shop_images/Diamond-gifts.jpg",
             "badge": "Premium",
             "title": "Diamond Gifts",
             "text": "Sparkling gifts with a refined finish.",
@@ -827,7 +827,7 @@
         "kicker": "Gift Edit",
         "heading": "Find the perfect gift",
         "subheading": "Thoughtful jewellery gifts for birthdays, anniversaries, celebrations and everyday moments.",
-        "feature_image": "shopify://shop_images/Reeva-giftbox.png",
+        "feature_image": "shopify://shop_images/Reeva-giftbox.webp",
         "feature_badge": "Reeva Gift Box",
         "feature_heading": "Wrapped with meaning",
         "feature_text": "Choose elegant pieces made for memorable gifting, finished with a refined Reeva.life touch.",
@@ -851,34 +851,34 @@
         "image_card_Yz7RGA": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/everyday-sparkle.png",
+            "image": "shopify://shop_images/everyday-sparkle_0b9731ba-2cc6-4b56-aca5-5da67b541360.png",
             "card_size": "small",
             "icon_svg": "",
             "title": "Everyday sparkle",
             "text": "Minimal pieces styled for daily elegance.",
-            "link": ""
+            "link": "shopify://collections/minimal-sparkle"
           }
         },
         "image_card_3qhUGr": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_Aug_6_2026_02_52_20_PM.png",
+            "image": "shopify://shop_images/weekend-luxe_3a1a33a6-5822-41ab-a7cd-9e9361d5f61c.webp",
             "card_size": "small",
             "icon_svg": "",
             "title": "Golden details",
             "text": "Soft jewellery moments.",
-            "link": ""
+            "link": "shopify://collections/weekend-luxe"
           }
         },
         "image_card_UxgYC6": {
           "type": "image_card",
           "settings": {
-            "image": "shopify://shop_images/Anniversary-img.png",
+            "image": "shopify://shop_images/Anniversary-img.webp",
             "card_size": "small",
             "icon_svg": "",
             "title": "Gift ready",
             "text": "Wrapped with meaning.",
-            "link": ""
+            "link": "shopify://collections/anniversary"
           }
         },
         "image_card_TJLrNq": {

@@ -182,8 +182,8 @@
       "settings": {
         "symbol": "✦",
         "color": "#d4af37",
-        "line_width": 150,
-        "symbol_size": 12
+        "line_width": 300,
+        "symbol_size": 15
       }
     },
     "main": {
