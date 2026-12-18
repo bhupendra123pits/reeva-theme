@@ -2,14 +2,15 @@
   <div class="reeva-footer-main">
     <div class="reeva-footer-brand">
       {% if section.settings.logo_image != blank %}
-        {% comment %}
-          <img
-            src="{{ section.settings.logo_image | image_url: width: 420 }}"
-            alt="{{ shop.name }}"
-            class="reeva-footer-logo-img"
-            loading="lazy"
-          >
-        {% endcomment %}
+        <img
+          src="{{ section.settings.logo_image | image_url: width: 420 }}"
+          alt="{{ shop.name }}"
+          class="reeva-footer-logo-img"
+          loading="lazy"
+          width="420"
+          height="{{ section.settings.logo_image.height | times: 420 | divided_by: section.settings.logo_image.width }}"
+        >
+
       {% else %}
         <div class="reeva-footer-logo-text">{{ section.settings.logo_text }}</div>
       {% endif %}
@@ -163,7 +164,6 @@
       </div>
     </div>
   </div>
-
 </section>
 
 <style>
@@ -200,7 +200,7 @@
       }
 
       .reeva-footer-brand-text {
-        margin: 28px 0 0;
+        margin: 28px 10px 0;
         max-width: 390px;
         color: #39404a;
         font-size: 18px;
@@ -361,7 +361,7 @@
         background: rgba(198, 155, 83, 0.42);
       }
 
-    
+
 
 
      .reeva-footer-social {
@@ -424,12 +424,12 @@
           display: none;
         }
 
-        
+
       }
 
       @media screen and (max-width: 749px) {
         .reeva-footer-main {
-          padding: 48px 22px 38px;
+          padding: 15px 22px 38px;
           gap: 42px;
         }
 
@@ -439,6 +439,7 @@
 
         .reeva-footer-logo-img {
           max-width: 230px;
+          margin-left: 40px;
         }
 
         .reeva-footer-brand-text {

@@ -16,7 +16,8 @@
       "custom_css": [],
       "name": "Reeva Custom Footer",
       "settings": {
-        "logo_text": "Reeva.life",
+        "logo_image": "shopify://shop_images/reeva_logo.webp",
+        "logo_text": "",
         "brand_text": "Jewellery crafted for everyday elegance, meaningful gifting, and timeless celebrations.",
         "newsletter_heading": "Stay close to the sparkle",
         "newsletter_text": "Get updates on new arrivals, offers, gifting edits, and styling inspiration.",

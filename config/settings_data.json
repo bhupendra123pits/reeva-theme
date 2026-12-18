@@ -9,9 +9,10 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/Reeva-logo.png",
-    "logo_height": 50,
+    "logo": "shopify://shop_images/reeva_logo.webp",
+    "logo_height": 54,
     "logo_height_mobile": 60,
+    "favicon": "shopify://shop_images/favicon.webp",
     "type_body_font": "jost_n4",
     "type_subheading_font": "jost_n4",
     "type_heading_font": "playfair_display_n4",
@@ -403,7 +404,7 @@
       },
       "scheme-dropdown-teal": {
         "settings": {
-          "background": "#fffaf2",
+          "background": "#efe2c8",
           "foreground_heading": "#1f2024",
           "foreground": "#4f4f4f",
           "primary": "#3f8984",
@@ -442,15 +443,15 @@
       },
       "scheme-bb683572-b13f-435d-a393-052d20d446d7": {
         "settings": {
-          "background": "#d4af37",
-          "foreground_heading": "#ffffff",
+          "background": "#eed3ab6b",
+          "foreground_heading": "#2e7d78",
           "foreground": "#ffffff",
           "primary": "#000000cf",
           "primary_hover": "#000000",
           "border": "#0000000f",
           "shadow": "#000000",
           "primary_button_background": "#000000",
-          "primary_button_text": "#ffffff",
+          "primary_button_text": "#0d0101",
           "primary_button_border": "#000000",
           "primary_button_hover_background": "#333333",
           "primary_button_hover_text": "#ffffff",

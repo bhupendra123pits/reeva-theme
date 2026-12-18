@@ -145,11 +145,11 @@
         "border_opacity": 100,
         "border_radius": 0,
         "toggle_overlay": false,
-        "overlay_color": "#FCF6FB",
+        "overlay_color": "#fcf6fb",
         "overlay_style": "solid",
         "gradient_direction": "to top",
         "padding-block-start": 10,
-        "padding-block-end": 0
+        "padding-block-end": 10
       }
     },
     "story_divider_4iVegw": {
@@ -168,6 +168,7 @@
       "block_order": [
         "divider_block_gWxhbH"
       ],
+      "disabled": true,
       "custom_css": [],
       "name": "Story Divider Section",
       "settings": {
@@ -327,7 +328,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 0,
+                "border_radius": 15,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 5,
