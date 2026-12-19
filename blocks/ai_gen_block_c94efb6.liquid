@@ -1,0 +1,144 @@
+{% doc %}
+  @prompt
+    Create a ring-size selector block for a product page, styled to match the existing theme. Keep the product's existing three variant options unchanged. Collect the selected ring size as a line item property named Size, connected to the existing product add-to-cart form so the selection is submitted with the purchased item, not as a fourth variant option. Provide merchant-editable size values and a sizing-system label; do not assume which sizes the merchant sells. Start with an unselected 'Select your size' prompt and require a choice before the product-page add-to-cart action. Place the selector above the buy buttons where supported. This field must not change product price, SKU, or inventory. Keep the layout accessible and mobile-friendly.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-ring-size-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 0 20px;
+    color: #000000;
+    font-family: inherit;
+  }
+
+  .ai-ring-size-{{ ai_gen_id }}__label {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .ai-ring-size-{{ ai_gen_id }}__system {
+    margin-left: 4px;
+    color: #4a3f35;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .ai-ring-size-{{ ai_gen_id }}__select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 42px 10px 14px;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #222222;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .ai-ring-size-{{ ai_gen_id }}__select:focus-visible {
+    outline: 2px solid #4d8e8a;
+    outline-offset: 3px;
+  }
+
+  .ai-ring-size-{{ ai_gen_id }}__error {
+    margin: 7px 0 0;
+    color: #a12622;
+    font-size: 13px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-ring-size-{{ ai_gen_id }} {
+      width: 100%;
+    }
+  }
+{% endstyle %}
+
+<ring-size-selector-{{ ai_gen_id }} class="ai-ring-size-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <label class="ai-ring-size-{{ ai_gen_id }}__label" for="RingSize-{{ ai_gen_id }}">
+    {{ block.settings.label | escape }}
+    {% if block.settings.sizing_system != blank %}<span class="ai-ring-size-{{ ai_gen_id }}__system">({{ block.settings.sizing_system | escape }})</span>{% endif %}
+  </label>
+  <select
+    id="RingSize-{{ ai_gen_id }}"
+    class="ai-ring-size-{{ ai_gen_id }}__select"
+    name="properties[Size]"
+    required
+    aria-required="true"
+    aria-describedby="RingSizeError-{{ ai_gen_id }}"
+  >
+    <option value="" selected disabled>{{ block.settings.prompt | escape }}</option>
+    {% assign size_values = block.settings.size_values | newline_to_br | split: '<br />' %}
+    {% for size_value in size_values %}
+      {% assign cleaned_size = size_value | strip %}
+      {% if cleaned_size != blank %}<option value="{{ cleaned_size | escape }}">{{ cleaned_size | escape }}</option>{% endif %}
+    {% endfor %}
+  </select>
+  <p class="ai-ring-size-{{ ai_gen_id }}__error" id="RingSizeError-{{ ai_gen_id }}" hidden>{{ block.settings.error_text | escape }}</p>
+</ring-size-selector-{{ ai_gen_id }}>
+
+<script>
+  (() => {
+    const tagName = 'ring-size-selector-{{ ai_gen_id }}';
+    if (customElements.get(tagName)) return;
+    class RingSizeSelector extends HTMLElement {
+      connectedCallback() {
+        this.select = this.querySelector('select');
+        this.error = this.querySelector('[id^="RingSizeError-"]');
+        this.attachToProductForm();
+        this.select.addEventListener('change', () => this.setError(false));
+        this.form?.addEventListener('submit', (event) => {
+          if (!this.select.value) {
+            event.preventDefault();
+            this.setError(true);
+            this.select.focus();
+          }
+        }, true);
+      }
+
+      attachToProductForm() {
+        const productRoot = this.closest('product-details, .shopify-section') || document;
+        const form = productRoot.querySelector('form[action*="/cart/add"]');
+        if (!form) return;
+        this.form = form;
+        this.select.setAttribute('form', form.id || '');
+        if (!form.id) {
+          const formId = 'RingSizeProductForm-{{ ai_gen_id }}';
+          form.id = formId;
+          this.select.setAttribute('form', formId);
+        }
+      }
+
+      setError(show) {
+        this.error.hidden = !show;
+        this.select.setAttribute('aria-invalid', show ? 'true' : 'false');
+      }
+    }
+    customElements.define(tagName, RingSizeSelector);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ring size selector",
+  "tag": null,
+  "class": "ring-size-selector-block",
+  "settings": [
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Size selection" },
+    { "type": "text", "id": "label", "label": "Field label", "default": "Ring size" },
+    { "type": "text", "id": "sizing_system", "label": "Sizing system label", "default": "Sizing system" },
+    { "type": "text", "id": "prompt", "label": "Prompt", "default": "Select your size" },
+    { "type": "textarea", "id": "size_values", "label": "Available sizes", "default": "Example: enter one size per line", "info": "Enter each available size on a separate line. Replace the example with the sizes you sell." },
+    { "type": "text", "id": "error_text", "label": "Required message", "default": "Please select a ring size before adding this item to your cart." }
+  ],
+  "presets": [{ "name": "Ring size selector" }]
+}
+{% endschema %}

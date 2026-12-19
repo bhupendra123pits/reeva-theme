@@ -2546,6 +2546,7 @@ form.payment-terms {
 .custom-typography {
   h1 {
     line-height: var(--line-height--display, var(--line-height));
+    font-size: clamp(28px, 3vw, 40px);
   }
 
   h2,

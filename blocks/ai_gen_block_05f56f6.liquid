@@ -1,0 +1,288 @@
+{% doc %}
+  @prompt
+    Create a product description accordion matching the existing Specifications accordion's appearance on the product page. Use Description as the heading, collapsed initially, with an accessible expand/collapse control. Display the current product's own saved description dynamically, preserving its formatting, never hardcoded text shared across products. Hide the accordion when the current product has no description. Match the theme's fonts, colors, borders, spacing, and mobile styling. Make the heading and presentation customizable.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% if product != blank and product.description != blank %}
+  {% style %}
+    .ai-description-accordion-{{ ai_gen_id }} {
+      display: block;
+      width: {{ block.settings.desktop_width_percent }}%;
+      max-width: 100%;
+      color: {{ block.settings.text_color }};
+      font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__details {
+      border-top: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+      border-bottom: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      padding: {{ block.settings.row_padding }}px 0;
+      color: {{ block.settings.heading_color }};
+      font-family: {{ block.settings.heading_font.family }}, {{ block.settings.heading_font.fallback_families }};
+      font-size: {{ block.settings.heading_size }}px;
+      font-weight: {{ block.settings.heading_weight }};
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__summary:focus-visible {
+      outline: 2px solid {{ block.settings.focus_color }};
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      color: {{ block.settings.icon_color }};
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__icon-minus {
+      display: none;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__details[open] .ai-description-accordion-{{ ai_gen_id }}__icon-plus {
+      display: none;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__details[open] .ai-description-accordion-{{ ai_gen_id }}__icon-minus {
+      display: block;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__content {
+      padding: 0 0 {{ block.settings.content_bottom_padding }}px;
+      color: {{ block.settings.text_color }};
+      font-size: {{ block.settings.body_size }}px;
+      line-height: {{ block.settings.body_line_height }};
+      overflow-wrap: anywhere;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__content > :first-child {
+      margin-top: 0;
+    }
+
+    .ai-description-accordion-{{ ai_gen_id }}__content > :last-child {
+      margin-bottom: 0;
+    }
+
+    @media screen and (max-width: 749px) {
+      .ai-description-accordion-{{ ai_gen_id }}__summary {
+        padding-top: {{ block.settings.mobile_row_padding }}px;
+        padding-bottom: {{ block.settings.mobile_row_padding }}px;
+        font-size: {{ block.settings.mobile_heading_size }}px;
+      }
+
+      .ai-description-accordion-{{ ai_gen_id }}__content {
+        font-size: {{ block.settings.mobile_body_size }}px;
+      }
+    }
+  {% endstyle %}
+
+  <div class="ai-description-accordion-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+    <details class="ai-description-accordion-{{ ai_gen_id }}__details">
+      <summary class="ai-description-accordion-{{ ai_gen_id }}__summary">
+        <span>{{ block.settings.heading | escape }}</span>
+        <svg class="ai-description-accordion-{{ ai_gen_id }}__icon ai-description-accordion-{{ ai_gen_id }}__icon-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="ai-description-accordion-{{ ai_gen_id }}__icon ai-description-accordion-{{ ai_gen_id }}__icon-minus" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </summary>
+      <div class="ai-description-accordion-{{ ai_gen_id }}__content rte">
+        {{ product.description }}
+      </div>
+    </details>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product description",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Description"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "playfair_display_n4"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "jost_n4"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_body_size",
+      "label": "Mobile body size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "body_line_height",
+      "label": "Body line height",
+      "options": [
+        { "value": "1.4", "label": "Compact" },
+        { "value": "1.6", "label": "Comfortable" },
+        { "value": "1.8", "label": "Relaxed" }
+      ],
+      "default": "1.8"
+    },
+    {
+      "type": "range",
+      "id": "row_padding",
+      "label": "Row padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_row_padding",
+      "label": "Mobile row padding",
+      "min": 8,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "content_bottom_padding",
+      "label": "Content bottom padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1F2024"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#1F2024"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#DFD5C6"
+    },
+    {
+      "type": "color",
+      "id": "focus_color",
+      "label": "Focus outline color",
+      "default": "#267870"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product description"
+    }
+  ],
+  "tag": null,
+  "class": "product-description-accordion"
+}
+{% endschema %}
